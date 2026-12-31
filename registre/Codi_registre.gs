@@ -3,8 +3,9 @@
  *
  * Cada formulari que s'envia des de la portada:
  *   1. desa el PDF signat en una carpeta privada del Drive,
- *   2. afegeix una fila al full de càlcul «Registres d'ús».
- * Els dilluns s'envia un sol correu amb el resum de la setmana (si no hi ha registres nous, no s'envia res).
+ *   2. afegeix una fila al full de càlcul «Registres d'ús»,
+ *   3. envia un correu a DESTI amb les dades i el PDF adjunt.
+ * Els dilluns s'envia, a més, un correu amb el resum de la setmana (si no hi ha registres nous, no s'envia res).
  *
  * L'script només pot veure els fitxers que crea ell mateix, no la resta del Drive.
  * Posada en marxa: executa «prepara» un cop i publica'l com a aplicació web.
@@ -13,6 +14,7 @@ const DESTI = 'correu@exemple.cat'; // adreça que rep els registres
 const ZONA = 'Europe/Madrid';
 const MAX_DIA = 1500;        // límit de registres per dia, per evitar abusos
 const MAX_PDF = 1500000;     // mida màxima del PDF, en bytes
+const RESERVA = 5;           // correus del dia que es guarden per al resum setmanal (Google en permet uns 100 al dia)
 const TIPUS = ['Institut', 'Escola', 'Universitat', 'Un altre'];
 const EINES = ['Dièdric', 'Cobertes', 'Perspectiva cònica', 'Ombres', 'Axonometria'];
 const CAPS = ['Data', 'Modalitat', 'Centre', 'Tipus de centre', 'Municipi', 'Nom i cognoms', 'Càrrec o matèria', 'Correu', 'Estudis i curs',
@@ -48,7 +50,7 @@ function doPost(e) {
     const fitxer = Drive.Files.create({ name: nomPdf, parents: [carpeta] }, Utilities.newBlob(bytes, 'application/pdf', nomPdf), { fields: 'id' });
 
     const pany = LockService.getScriptLock();
-    let desat = false;
+    let desat = false, fila = null;
     try {
       pany.waitLock(40000);
       const v = Sheets.Spreadsheets.Values.batchGet(full, { ranges: ['Registres!B2:B', 'Registres!C2:C', 'Registres!H2:H', 'Registres!K2:K', 'Registres!R2:R'] })
@@ -60,7 +62,7 @@ function doPost(e) {
       });
       const alumnes = Math.min(9999, Math.max(0, Math.round(Number(c.alumnes)) || 0));
       const eines = (Array.isArray(d.eines) ? d.eines : []).map(function (i) { return EINES[Number(i)]; }).filter(Boolean).slice(0, 5).join(', ');
-      const fila = [ara(), mod, centre, esCentre ? (TIPUS[Number(d.tipus)] || '') : '', net(c.municipi, 60), nom, net(c.carrec, 70), correu, net(c.estudis, 80),
+      fila = [ara(), mod, centre, esCentre ? (TIPUS[Number(d.tipus)] || '') : '', net(c.municipi, 60), nom, net(c.carrec, 70), correu, net(c.estudis, 80),
         esCentre ? alumnes : '', curs, eines, net(c.comentaris, 350), net(c.tutor, 80), d.lang === 'es' ? 'castellà' : 'català', repetit ? 'sí' : '',
         'https://drive.google.com/file/d/' + fitxer.id + '/view', id];
       // RAW: el que escriu la gent es desa com a text i mai no s'executa com a fórmula
@@ -69,14 +71,33 @@ function doPost(e) {
       memoria.put(id, '1', 21600);
       const n = props.getProperty('dia') === avui ? Number(props.getProperty('n')) : 0;
       props.setProperties({ dia: avui, n: String(n + 1) });
-      return resposta({ ok: true });
     } finally {
       pany.releaseLock();
       if (!desat) try { Drive.Files.remove(fitxer.id); } catch (x) { }   // sense fila, no es guarda cap PDF
     }
+    avisa(fila, Utilities.newBlob(bytes, 'application/pdf', nomPdf), full);
+    return resposta({ ok: true });
   } catch (err) {
     console.error(err);
     return resposta({ ok: false, error: 'servei' });
+  }
+}
+
+/** Correu immediat amb les dades d'un registre. Si no es pot enviar, el registre ja està desat i surt al resum del dilluns. */
+function avisa(fila, pdf, full) {
+  try {
+    if (MailApp.getRemainingDailyQuota() <= RESERVA) return;
+    const dades = fila.map(function (v, i) { return i > 0 && i < 15 && v !== '' ? CAPS[i] + ': ' + v : ''; }).filter(Boolean);
+    MailApp.sendEmail({
+      to: DESTI, name: 'Registre d’ús · Representació lineal', replyTo: fila[7],
+      subject: 'Nou registre' + (fila[15] ? ' (repetit)' : '') + ' · ' + (fila[2] || fila[5]),
+      body: 'Data: ' + Utilities.formatDate(new Date(), ZONA, 'dd/MM/yyyy HH:mm') + '\n' + dades.join('\n') +
+        (fila[15] ? '\n\nAquest centre o aquesta persona ja s’havia registrat aquest curs.' : '') +
+        '\n\nPDF al Drive: ' + fila[16] + '\nFull de càlcul: https://docs.google.com/spreadsheets/d/' + full + '/edit',
+      attachments: [pdf]
+    });
+  } catch (err) {
+    console.error(err);
   }
 }
 
