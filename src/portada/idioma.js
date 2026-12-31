@@ -38,7 +38,7 @@ ab_1:'Esta aplicación ayuda a entender las bases del dibujo técnico y de la ge
 f1h:'Gratuita',f2h:'Mejor con portátil o tableta',f2:'También funciona en el móvil, pero en una pantalla más grande se trabaja mejor: se ven a la vez el modelo en el espacio, el dibujo y los controles.',f3h:'En el navegador, en dos idiomas',tm_h:'El equipo',
 ab_2:'Queremos dar valor al conocimiento de esta materia y hacerlo accesible a todo el mundo. La aplicación no tiene ninguna finalidad comercial.',
 ab_3:'La ha diseñado profesorado del área de expresión gráfica, tanto de la universidad como del instituto:',
-tm_1:'<strong>Albert Samper</strong><span>Profesor Titular de Universidad en la Escuela de Arquitectura de la Universitat Rovira i Virgili</span>',
+tm_1:'<strong>Albert Samper</strong><span>Profesor Titular de Universidad en el área de Expresión Gráfica Arquitectónica en la Escuela de Arquitectura de la Universitat Rovira i Virgili</span>',
 tm_2:'<strong>Josep Ramon Domingo</strong><span>Profesor Asociado en la Escuela de Arquitectura de la Universitat Rovira i Virgili</span>',
 tm_3:'<strong>Rosalia Anglada</strong><span>Profesora funcionaria de Dibujo Técnico de Bachillerato en el Institut Gabriel Ferrater</span>',
 tm_4:'<strong>Pau Carazo</strong><span>Profesor Asociado en el Departamento de Ingeniería Mecánica de la Universitat Rovira i Virgili</span>',
