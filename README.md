@@ -2,6 +2,8 @@
 
 A collection of digital tools and resources for linear drawing and graphic representation, focused on technical drawing, descriptive geometry and architectural graphics.
 
+**Obre l'aplicació: <https://albertsamper.github.io/Graphic-Drawing-Resources/>**
+
 Cinc eines interactives per aprendre i ensenyar geometria descriptiva i dibuix tècnic, en català i castellà:
 
 | Eina | Contingut |
@@ -63,5 +65,7 @@ Codi amb llicència MIT: consulta el fitxer [LICENSE](LICENSE). El logotip de la
 ---
 
 ## En castellano
+
+**Abre la aplicación: <https://albertsamper.github.io/Graphic-Drawing-Resources/?lang=es>**
 
 Cinco herramientas interactivas (axonometría, diédrico, cubiertas, perspectiva cónica y sombras) para aprender y enseñar geometría descriptiva y dibujo técnico, en catalán y castellano. Para generar la web, ejecuta `construeix.ps1` en Windows: el resultado queda en la carpeta `dist`.
