@@ -69,6 +69,15 @@ const bE=B=>B.E.map(e=>[e.a,e.b]),tE=T=>T.map((p,i)=>[p,T[(i+1)%T.length]]);
 /* pla donat per una direcció horitzontal (angle th en projecció horitzontal) i el pendent ph */
 const PB=(th,ph)=>{const t=th*R,f=ph*R;return{u:[Math.cos(t),-Math.sin(t),0],w:[Math.sin(t)*Math.cos(f),Math.cos(t)*Math.cos(f),Math.sin(f)]}};
 const PT=(O,b,L)=>L.map(q=>add(O,add(mul(b.u,q[0]),mul(b.w,q[1]))));
+/* variants d'una figura del pla per al generador: 1 simètrica d'esquerra a dreta, 2 de dalt a baix, 3 totes dues */
+const TGV=(L,k)=>L.map(([a,b])=>[k&1?-a:a,k&2?-b:b]);
+/* dues vistes del full no se superposen si una recta les separa almenys g */
+const sepV=(P,Q,g=.35)=>{const H=[P,Q].map(hull2),pr=(Z,n)=>{const s=Z.map(p=>p[0]*n[0]+p[1]*n[1]);return[Math.min(...s),Math.max(...s)]};return H.some(Z=>Z.some((p,i)=>{const q=Z[(i+1)%Z.length],n=nrm2([q[1]-p[1],p[0]-q[0]]),a=pr(H[0],n),b=pr(H[1],n);return Math.max(b[0]-a[1],a[0]-b[1])>g}))};
+/* mida d'un segment pq del full, separada per no tapar-lo: millor cap al costat u, però al lloc on tapa menys noms (e: píxels per metre, aproximats) */
+function txS(S,p,q,t,c,u){const d=nrm2(sub2(q,p)),n0=prp(d),sg=n0[0]*u[0]+n0[1]*u[1]<0?-1:1,w=t.length*3.6+4,k=w*Math.abs(n0[0])+9*Math.abs(n0[1])+6,m=mul2(add2(p,q),.5),
+    X=S.D.map(o=>o.p),xs=X.map(a=>a[0]),ys=X.map(a=>a[1]),e=430/Math.max(Math.max(...xs)-Math.min(...xs),Math.max(...ys)-Math.min(...ys),1),px=a=>[(a[0]-m[0])*e,-(a[1]-m[1])*e],
+    B=S.D.flatMap(o=>{const a=px(o.p),b=[[a[0]-5,a[0]+5,a[1]-5,a[1]+5]];if(o.t)b.push([a[0]+5,a[0]+12+8*o.t.length,a[1]-19,a[1]-1]);return b}).concat(S.T.map(o=>{const a=px(o.p),f=o.o||[0,0],l=8*o.t.length,x=a[0]+f[0]-(o.al==='right'?l:o.al==='center'?l/2:0),y=a[1]+f[1];return[x,x+l,y-9,y+9]}));
+  let r=null;[1,-1].forEach(s=>[0,16,-16,32,-32].forEach(h=>{const o=[n0[0]*k*s*sg+d[0]*h,-(n0[1]*k*s*sg+d[1]*h)],z=B.reduce((a,b)=>a+Math.max(0,Math.min(b[1],o[0]+w)-Math.max(b[0],o[0]-w))*Math.max(0,Math.min(b[3],o[1]+9)-Math.max(b[2],o[1]-9)),0)+Math.abs(h)*.5+(s<0?12:0);if(!r||z<r.z)r={z,o}}));tx(S,m,t,c,r.o,'center')}
 /* gir que deixa horitzontal el pla del triangle al voltant de la recta horitzontal h */
 const flatA=(T,h)=>rotTo(nT(T),nrm(sub(h.Q,h.P)),[0,0,1]);
 /* el mateix gir pel costat contrari: la figura abatuda queda a l'altra banda de l'eix i no se superposa a la projecció horitzontal */
