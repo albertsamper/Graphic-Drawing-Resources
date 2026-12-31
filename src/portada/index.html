@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="ca">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Representació lineal</title>
+<meta name="claude:search" content="Aplicació que reuneix cinc eines docents de representació lineal: axonometria, dièdric, cobertes, perspectiva cònica i ombres. La capçalera blava mostra una animació d'una mateixa casa que passa per les cinc disciplines: axonometria, dièdric, coberta, perspectiva cònica i ombres, amb botons per triar-les i per aturar-la. Cada targeta porta una imatge real de l'eina, la icona, el nivell (batxillerat o universitat) i un enllaç. Té un apartat per dissenyar exàmens: es trien els exercicis, la dificultat i quants, i es baixen dos PDF, un amb els enunciats i un altre amb les solucions. Inclou dos recorreguts recomanats, per a batxillerat i per a arquitectura i enginyeria, i el text sobre l'aplicació i l'equip de professors. Botó per canviar entre català i castellà.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Jost:wght@500;600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="icon" type="image/svg+xml" href="{{@svg comu/imatges/suite.svg}}">
+<style>{{@text portada/estils.css}}</style>
+</head>
+<body>
+<header class="top">
+  <div class="brand"><img class="ulogo" src="{{@b64 comu/imatges/urv.svg}}" alt="Universitat Rovira i Virgili" width="640" height="176"><div class="bx"><button class="btn rgb" type="button" data-reg="" data-t="rg_top">Registra’n l’ús</button><button class="btn" id="inst" type="button" hidden>Instal·la com a app</button><button class="btn" id="lang" type="button"></button></div></div>
+  <div class="hero">
+    <div class="htxt"><h1 data-t="h1">Eines gràfiques de la representació lineal</h1><p data-t="lead">Cinc eines per estudiar els sistemes de representació pas a pas, amb models a l’espai, construccions guiades i exercicis amb la solució en PDF.</p>
+      <div class="cta"><a class="bp" href="#examen" data-t="cta3">Dissenya un examen</a></div></div>
+    <div class="hv"><div class="hs"><canvas id="hc" role="img" width="600" height="420"></canvas>
+      <button id="hp" type="button"><svg class="a" viewBox="0 0 18 18" fill="currentColor" aria-hidden="true"><rect x="4" y="3" width="3.6" height="12" rx="1"/><rect x="10.4" y="3" width="3.6" height="12" rx="1"/></svg><svg class="b" viewBox="0 0 18 18" fill="currentColor" aria-hidden="true"><path d="M5 2.8v12.4a.8.8 0 0 0 1.2.7l9.6-6.2a.8.8 0 0 0 0-1.4L6.2 2.1a.8.8 0 0 0-1.2.7z"/></svg></button></div>
+      <div id="hb"><button type="button" data-s="0"><span>Axonometria</span></button><button type="button" data-s="1"><span>Dièdric</span></button><button type="button" data-s="2"><span>Cobertes</span></button><button type="button" data-s="3"><span>Perspectiva</span></button><button type="button" data-s="4"><span>Ombres</span></button></div></div>
+  </div>
+</header>
+<main>
+  <div class="grid">
+    <a class="card" data-app href="Axonometria.html"><img class="shot" src="{{@b64 comu/imatges/vista_axonometria.jpg}}" alt=""><div class="cb"><div class="ct"><img src="{{@svg comu/imatges/axonometria.svg}}%0A" alt=""><h2 data-t="n5">Axonometria</h2></div><ul class="lv"><li class="b" data-t="lvb">Batxillerat</li></ul><p data-t="d5">Projecció cilíndrica i ternes d’eixos, de les projeccions a la figura, cercles en axonometria i exercicis tipus PAU.</p><span class="go" data-t="go">Obre l’eina →</span></div></a>
+    <a class="card" data-app href="Diedric.html"><img class="shot" src="{{@b64 comu/imatges/vista_diedric.jpg}}" alt=""><div class="cb"><div class="ct"><img src="{{@svg comu/imatges/diedric.svg}}" alt=""><h2 data-t="n1">Dièdric</h2></div><ul class="lv"><li class="b" data-t="lvb">Batxillerat</li><li class="u" data-t="lvu">Universitat</li></ul><p data-t="d1">Punt, recta i pla, paral·lelisme i perpendicularitat, canvis de pla, girs i abatiments, interseccions, poliedres i peces a l’espai.</p><span class="go" data-t="go">Obre l’eina →</span></div></a>
+    <a class="card" data-app href="Cobertes.html"><img class="shot" src="{{@b64 comu/imatges/vista_cobertes.jpg}}" alt=""><div class="cb"><div class="ct"><img src="{{@svg comu/imatges/cobertes.svg}}" alt=""><h2 data-t="n4">Cobertes</h2></div><ul class="lv"><li class="u" data-t="lvu">Universitat</li></ul><p data-t="d4">Sistema acotat: pendent i interval, vessants, careners, limatesses i aiguafons, plantes d’examen i generador d’exercicis.</p><span class="go" data-t="go">Obre l’eina →</span></div></a>
+    <a class="card" data-app href="Perspectiva.html"><img class="shot" src="{{@b64 comu/imatges/vista_perspectiva.jpg}}" alt=""><div class="cb"><div class="ct"><img src="{{@svg comu/imatges/perspectiva.svg}}" alt=""><h2 data-t="n2">Perspectiva cònica</h2></div><ul class="lv"><li class="b" data-t="lvb">Batxillerat</li><li class="u" data-t="lvu">Universitat</li></ul><p data-t="d2">Elements del sistema, punts de fuga, perspectiva frontal i angulada d’un volum, i generador d’exercicis.</p><span class="go" data-t="go">Obre l’eina →</span></div></a>
+    <a class="card" data-app href="Ombres.html"><img class="shot" src="{{@b64 comu/imatges/vista_ombres.jpg}}" alt=""><div class="cb"><div class="ct"><img src="{{@svg comu/imatges/ombres.svg}}" alt=""><h2 data-t="n3">Ombres</h2></div><ul class="lv"><li class="u" data-t="lvu">Universitat</li></ul><p data-t="d3">Ombra pròpia i projectada amb llum solar en axonometria, en dièdric i en perspectiva cònica.</p><span class="go" data-t="go">Obre l’eina →</span></div></a>
+  </div>
+  <section class="reg" id="registre">
+    <div class="rgt"><span class="free" data-t="rg_free">Gratuïta</span><h2 data-t="rg_bh">L’aplicació és gratuïta: només cal registrar-ne l’ús</h2><p data-t="rg_bp">No s’ha de pagar res i no té cap finalitat comercial. Per utilitzar-la, segueix aquests tres passos:</p></div>
+    <ol class="stp" data-dir>
+      <li><strong data-t="rg_s1">Omple el formulari</strong><span data-t="rg_a1p">Tria si ets d’un centre educatiu o si la fas servir pel teu compte.</span></li>
+      <li><strong data-t="rg_a2">Signa’l a la pantalla</strong><span data-t="rg_a2p">Amb el dit, el llapis o el ratolí.</span></li>
+      <li><strong data-t="rg_a3">Envia’l amb un sol botó</strong><span data-t="rg_a3p">No cal imprimir res ni escriure cap correu. Si vols, desa’n una còpia en PDF.</span></li>
+    </ol>
+    <ol class="stp" data-man hidden>
+      <li><strong data-t="rg_s1">Omple el formulari</strong><span data-t="rg_s1p">Tria si ets d’un centre educatiu o si la fas servir pel teu compte, i signa’l a la pantalla.</span></li>
+      <li><strong data-t="rg_s2">Descarrega’l en PDF</strong><span data-t="rg_s2p">El document es crea amb les teves dades. Si no l’has signat a la pantalla, signa’l ara.</span></li>
+      <li><strong data-t="rg_s3">Envia’l per correu</strong><span data-t="rg_s3p">Adjunta el PDF en un correu a <b>albert.samper@urv.cat</b>.</span></li>
+    </ol>
+    <div class="rb2"><button class="bt p" type="button" data-reg="c" data-t="rg_b1">Soc d’un centre educatiu</button><button class="bt s" type="button" data-reg="i" data-t="rg_b2">La faig servir pel meu compte</button></div>
+    <p class="hint" data-t="rg_un"><strong>Només cal un registre per centre i curs.</strong> Si el teu centre ja l’ha fet, els alumnes no s’han de registrar.</p><p class="hint" data-t="rg_pv">Les dades són privades i només les pot consultar el creador de l’aplicació.</p>
+  </section>
+  <section class="start" id="comenca">
+    <h2 data-t="st_h">Per on començo?</h2>
+    <p class="sl" data-t="st_l">Dos itineraris orientatius. Pots saltar-te passos o tornar enrere quan vulguis.</p>
+    <div class="routes">
+      <div class="route rb">
+        <h3 data-t="r1_h">Batxillerat</h3><p data-t="r1_p">Dibuix tècnic: les bases dels sistemes de representació.</p>
+        <ol>
+          <li><a data-app href="Diedric.html"><span><strong data-t="r1_1t">Dièdric · Fonaments</strong><span data-t="r1_1">Punt, recta i pla. Perpendicularitat i distàncies.</span></span></a></li>
+          <li><a data-app href="Diedric.html"><span><strong data-t="r1_2t">Dièdric · Operacions</strong><span data-t="r1_2">Canvis de pla, girs i abatiments. Figures planes.</span></span></a></li>
+          <li><a data-app href="Axonometria.html"><span><strong data-t="r1_4t">Axonometria</strong><span data-t="r1_4">Ternes d’eixos, de les vistes a la figura i exercicis tipus PAU.</span></span></a></li>
+          <li><a data-app href="Perspectiva.html"><span><strong data-t="r1_3t">Perspectiva cònica · Fonaments</strong><span data-t="r1_3">Elements del sistema, punts de fuga i perspectiva frontal.</span></span></a></li>
+        </ol>
+      </div>
+      <div class="route ru">
+        <h3 data-t="r2_h">Arquitectura i enginyeria</h3><p data-t="r2_p">Tot el temari, amb exercicis aleatoris per practicar.</p>
+        <ol>
+          <li><a data-app href="Diedric.html"><span><strong data-t="r2_1t">Dièdric · Interseccions i poliedres</strong><span data-t="r2_1">Interseccions, seccions planes, macles i desenvolupaments.</span></span></a></li>
+          <li><a data-app href="Cobertes.html"><span><strong data-t="r2_2t">Cobertes · Sistema acotat</strong><span data-t="r2_2">Pendents, vessants i arestes d’una coberta. Plantes d’examen.</span></span></a></li>
+          <li><a data-app href="Perspectiva.html"><span><strong data-t="r2_3t">Perspectiva cònica</strong><span data-t="r2_3">Perspectiva angulada, punts mètrics i rectes límit.</span></span></a></li>
+          <li><a data-app href="Ombres.html"><span><strong data-t="r2_4t">Ombres</strong><span data-t="r2_4">Ombra pròpia i projectada en axonometria, dièdric i cònica.</span></span></a></li>
+        </ol>
+      </div>
+    </div>
+    <p class="tip" data-t="st_t">Cada eina té un <strong>generador d’exercicis</strong>: demana un enunciat nou, resol-lo a mà i comprova’n la solució. Tot es pot desar en PDF. Si en vols uns quants alhora, <a href="#examen">dissenya un examen</a>.</p>
+  </section>
+<section class="exam" id="examen">
+    <h2 data-t="xm_h">Dissenya un examen</h2>
+    <p class="sl" data-t="xm_l">Tria els exercicis, la dificultat i quants en vols. En surten dos PDF: un amb tots els enunciats i un altre amb les solucions i els criteris de correcció.</p>
+    <div class="xg">
+      <div class="xb">
+        <h3 data-t="xm_1">Tria els exercicis</h3>
+        <div class="xd" id="xd" role="group"></div>
+        <div class="xf" id="xf"></div>
+        <div class="xf" style="margin-top:14px">
+          <div><span class="xl" id="xlvl" data-t="xm_lv">Dificultat</span><div class="xn" id="xlv" role="group" aria-labelledby="xlvl"></div></div>
+          <div><span class="xl" id="xcxl" data-t="xm_cx">Complexitat</span><div class="xn" id="xcx" role="group" aria-labelledby="xcxl"></div></div>
+        </div>
+        <p class="xh" id="xhint"></p>
+        <div class="xa">
+          <div><span class="xl" id="xql" data-t="xm_q">Quants</span><div class="xq" role="group" aria-labelledby="xql"><button type="button" id="xqm">−</button><output id="xqn">1</output><button type="button" id="xqp">+</button></div></div>
+          <button class="bt p" type="button" id="xadd" data-t="xm_add">Afegeix a l’examen</button>
+        </div>
+      </div>
+      <div class="xb pp">
+        <h3><span data-t="xm_2">El teu examen</span> <small id="xsum"></small></h3>
+        <div class="xe" id="xe"><p data-t="xm_e">Encara no hi ha cap exercici. Afegeix-ne, o comença amb un model i canvia’l com vulguis.</p><div><button class="bt s" type="button" data-pre="b" data-t="xm_pb">Model de batxillerat i PAU</button><button class="bt s" type="button" data-pre="u" data-t="xm_pu">Model d’universitat</button></div></div>
+        <ol class="xo" id="xo"></ol>
+        <details class="xt" id="xt"><summary data-t="xm_d">Títol, data, indicacions i criteris (opcional)</summary>
+          <div class="xf">
+            <label class="w2"><span data-t="xm_ti">Títol</span><input id="xm-ti" maxlength="70"></label>
+            <label class="w2"><span data-t="xm_ce">Centre, assignatura i curs</span><input id="xm-ce" maxlength="110"></label>
+            <label><span data-t="xm_da">Data</span><input id="xm-da" maxlength="40"></label>
+            <label><span data-t="xm_du">Durada</span><input id="xm-du" maxlength="40"></label>
+            <label class="w2"><span data-t="xm_in">Indicacions per a l’alumnat</span><textarea id="xm-in" maxlength="600" rows="2"></textarea></label>
+            <label class="ck w2" style="font-weight:400"><input type="checkbox" id="xm-po" checked><span data-t="xm_po">Posa-hi una portada amb la llista d’exercicis i la puntuació</span></label>
+            <label class="ck w2" style="font-weight:400"><input type="checkbox" id="xm-cr" checked><span data-t="xm_cr">Afegeix els criteris de correcció al PDF de solucions</span></label>
+          </div>
+        </details>
+        <div class="ra"><button class="bt p" type="button" id="xge" data-t="xm_ge">Descarrega els enunciats (PDF)</button><button class="bt p" type="button" id="xgs" data-t="xm_gs">Descarrega les solucions (PDF)</button></div>
+        <p class="xs" id="xs" role="status"></p>
+        <p class="xh" data-t="xm_n">Els exercicis no canvien fins que tu ho demanes: les solucions sempre corresponen als enunciats, encara que les descarreguis un altre dia des del mateix navegador.</p>
+      </div>
+    </div>
+    <div id="xfr" aria-hidden="true"></div>
+  </section>
+  <section class="about">
+   <div class="ab-in">
+    <div>
+      <h2 data-t="ab_h">Sobre l’aplicació</h2>
+      <p class="ab-lead" data-t="ab_1">Aquesta aplicació ajuda a entendre les bases del dibuix tècnic i de la geometria descriptiva. Està pensada per a l’alumnat de batxillerat i per al dels estudis d’arquitectura i d’enginyeria.</p>
+      <div class="facts">
+        <div class="fact fo"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="3.5"/><path d="M8.6 8.6h.01M12 12h.01M15.4 15.4h.01M15.4 8.6h.01M8.6 15.4h.01" stroke-width="2.6"/></svg></span><h3 data-t="f0h">Un generador a cada tema</h3><p data-t="f0">Tots els temes tenen un apartat anomenat <strong>Generador</strong>, on pots posar en pràctica els coneixements: tries la dificultat, demanes un exercici nou i en compares la solució amb la teva.</p></div>
+        <div class="fact fo"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 11c0 5.6-7 10-7 10z"/></svg></span><h3 data-t="f1h">Gratuïta</h3><p data-t="ab_2">Volem donar valor al coneixement d’aquesta matèria i fer-lo accessible a tothom. L’aplicació no té cap finalitat comercial.</p></div>
+        <div class="fact"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="5" width="16" height="11" rx="1.5"/><path d="M2 19h20"/></svg></span><h3 data-t="f2h">Millor amb portàtil o tauleta</h3><p data-t="f2">També funciona al mòbil, però en una pantalla més gran es treballa millor: s’hi veuen alhora el model a l’espai, el dibuix i els controls.</p></div>
+        <div class="fact"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg></span><h3 data-t="f3h">Al navegador, en dues llengües</h3><p data-t="note">S’obre directament al navegador, sense instal·lar res. Tot és en català i en castellà: el botó CA · ES canvia la llengua.</p></div>
+      </div>
+    </div>
+    <div>
+      <h3 class="sub" data-t="nm_h">Per què «Eines gràfiques de la representació lineal»</h3>
+      <div class="words">
+        <div class="w"><b data-t="nm_1t">Eines</b><p data-t="nm_1">Cada apartat és una eina de treball: models a l’espai que pots girar, construccions guiades pas a pas i exercicis amb la solució.</p></div>
+        <div class="w"><b data-t="nm_2t">Gràfiques</b><p data-t="nm_2">Els problemes es resolen dibuixant, amb construccions geomètriques sobre el paper, i no amb càlculs.</p></div>
+        <div class="w"><b data-t="nm_3t">Representació lineal</b><p data-t="nm_3">Representar un objecte de l’espai sobre un pla per mitjà de línies: les arestes, els contorns i les línies de construcció que apareixen quan el projectem. Ho fem amb quatre sistemes: el dièdric, l’acotat, l’axonomètric i la perspectiva cònica.</p></div>
+      </div>
+    </div>
+    <div class="team-w">
+      <h3 class="sub" data-t="tm_h">L’equip</h3>
+      <p data-t="ab_3">L’ha dissenyada professorat de l’àrea d’expressió gràfica, tant de la universitat com de l’institut:</p>
+      <ul class="team">
+        <li><span class="av" aria-hidden="true">AS</span><div data-t="tm_1"><strong>Albert Samper</strong><span>Professor Titular d’Universitat a l’Escola d’Arquitectura de la Universitat Rovira i Virgili</span></div></li>
+        <li><span class="av" aria-hidden="true">JD</span><div data-t="tm_2"><strong>Josep Ramon Domingo</strong><span>Professor Associat a l’Escola d’Arquitectura de la Universitat Rovira i Virgili</span></div></li>
+        <li><span class="av" aria-hidden="true">RA</span><div data-t="tm_3"><strong>Rosalia Anglada</strong><span>Professora funcionària de Dibuix Tècnic de Batxillerat a l’Institut Gabriel Ferrater</span></div></li>
+        <li><span class="av" aria-hidden="true">PC</span><div data-t="tm_4"><strong>Pau Carazo</strong><span>Professor Associat al Departament d’Enginyeria Mecànica de la Universitat Rovira i Virgili</span></div></li>
+      </ul>
+    </div>
+   </div>
+  </section>
+</main>
+<footer class="credit"><img src="{{@b64 comu/imatges/urv.svg}}" alt="Universitat Rovira i Virgili" width="640" height="176"><p data-t="cr"><strong>Eines gràfiques de la representació lineal</strong> · <span class="nw">Escola Tècnica Superior d’Arquitectura, Universitat Rovira i Virgili.</span><br>Aplicació creada per <strong>Albert Samper</strong>, Professor Titular d’Universitat · <a href="mailto:albert.samper@urv.cat">albert.samper@urv.cat</a></p></footer>
+<dialog class="rg" id="rg" aria-labelledby="rgh">
+ <form id="rgf" novalidate>
+  <div class="rh"><h2 id="rgh" tabindex="-1" style="outline:0" data-t="rg_h">Registre d’ús de l’aplicació</h2><button class="rx" type="button" data-x aria-label="Tanca">×</button></div>
+  <p class="lead" data-man data-t="rg_l"><strong>L’aplicació és gratuïta.</strong> Per utilitzar-la, només cal fer aquests tres passos:</p><ol class="stp" data-man><li><strong data-t="rg_s1">Omple el formulari</strong></li><li><strong data-t="rg_s2">Descarrega’l en PDF</strong></li><li><strong data-t="rg_s3m">Envia’l a <b>albert.samper@urv.cat</b></strong></li></ol><p class="lead" data-dir data-t="rg_l2">L’aplicació és gratuïta. L’únic que es demana és omplir aquest formulari i signar-lo. El document s’envia sol en acabar.</p>
+  <div class="seg"><button type="button" data-m="c" aria-pressed="true" data-t="rg_mc">Institut, escola o universitat</button><button type="button" data-m="i" aria-pressed="false" data-t="rg_mi">Alumne o ús individual</button></div>
+  <div class="fg">
+   <label class="f w2" data-o="c"><span data-t="rg_cen">Nom del centre</span><input name="centre" required maxlength="90" autocomplete="organization"></label>
+   <label class="f" data-o="c"><span data-t="rg_tip">Tipus de centre</span><select name="tipus" required><option value="0" data-t="rg_t0">Institut</option><option value="1" data-t="rg_t1">Escola</option><option value="2" data-t="rg_t2">Universitat</option><option value="3" data-t="rg_t3">Un altre</option></select></label>
+   <p class="hint w2" data-o="i" data-t="rg_un2" style="margin:0">Si el teu centre ja ha registrat l’aplicació, no cal que omplis aquest formulari.</p>
+   <label class="f"><span data-t="rg_mun">Municipi</span><input name="municipi" required maxlength="60" autocomplete="address-level2"></label>
+   <label class="f"><span data-t="rg_nom">Nom i cognoms de qui omple el formulari</span><input name="nom" required maxlength="80" autocomplete="name"></label>
+   <label class="f" data-o="c"><span data-t="rg_car">Càrrec o matèria</span><input name="carrec" required maxlength="70"></label>
+   <label class="f"><span data-t="rg_cor">Correu electrònic</span><input name="correu" type="email" required maxlength="90" autocomplete="email"></label>
+   <label class="f"><span data-t="rg_est">Estudis i curs</span><input name="estudis" required maxlength="80"></label>
+   <label class="f" data-o="c"><span data-t="rg_alu">Nombre aproximat d’alumnes</span><input name="alumnes" type="number" min="1" max="9999" inputmode="numeric" required></label>
+   <label class="f" data-o="i"><span data-t="rg_ce2">Centre on estudies (opcional)</span><input name="centre2" maxlength="90"></label>
+   <label class="f"><span data-t="rg_cur">Curs acadèmic</span><input name="curs" required maxlength="12"></label>
+   <fieldset class="f w2"><legend data-t="rg_ein">Eines que es fan servir</legend><div class="cks"><label class="ck"><input type="checkbox" name="eines" value="4"><span data-t="n5">Axonometria</span></label><label class="ck"><input type="checkbox" name="eines" value="0"><span data-t="n1">Dièdric</span></label><label class="ck"><input type="checkbox" name="eines" value="1"><span data-t="n4">Cobertes</span></label><label class="ck"><input type="checkbox" name="eines" value="2"><span data-t="n2">Perspectiva cònica</span></label><label class="ck"><input type="checkbox" name="eines" value="3"><span data-t="n3">Ombres</span></label></div></fieldset>
+   <label class="f w2"><span data-t="rg_com">Comentaris (opcional)</span><textarea name="comentaris" maxlength="350" rows="2"></textarea></label>
+   <label class="ck w2" data-o="i"><input type="checkbox" name="menor"><span data-t="rg_men">Tinc menys de 14 anys: ha de signar el pare, la mare o el tutor legal</span></label>
+   <label class="f w2" data-o="i" id="rgt" hidden><span data-t="rg_tut">Nom i cognoms del pare, la mare o el tutor legal</span><input name="tutor" maxlength="80"></label>
+   <div class="f w2"><span id="rgsl" data-t="rg_sig">Signatura</span><div class="sg"><canvas id="rgs" role="img" aria-labelledby="rgsl"></canvas><button type="button" id="rgc" data-t="rg_del">Esborra</button></div>
+    <p class="hint" data-man data-t="rg_sih">Signa amb el dit, el llapis o el ratolí. També pots deixar-ho en blanc i signar el PDF després, a mà o amb certificat digital.</p><p class="hint" data-dir data-t="rg_sih2">Signa amb el dit, el llapis o el ratolí.</p></div>
+  </div>
+  <details class="lg"><summary data-t="rg_ph">Informació sobre protecció de dades</summary><dl id="rgp"></dl></details>
+  <label class="ck"><input type="checkbox" name="ok" required><span data-t="rg_ok">He llegit la informació sobre protecció de dades i accepto que les meves dades es tractin amb aquesta finalitat.</span></label>
+  <p class="rerr" id="rge" role="alert" hidden></p>
+  <div class="ra"><button class="bt p" type="submit"><span data-man data-t="rg_go">Descarrega el PDF i recorda d’enviar-lo per correu</span><span data-dir data-t="rg_go2">Signa i envia</span></button></div><p class="hint" data-man style="margin-top:10px" data-t="rg_rem">L’adreça és <b>albert.samper@urv.cat</b>.</p>
+ </form>
+ <div class="rdone" id="rgd" hidden>
+  <div class="rh"><h2 tabindex="-1" id="rgdh" data-t="rg_dh">Ja tens el PDF. Ara només falta enviar-lo</h2><button class="rx" type="button" data-x aria-label="Tanca">×</button></div>
+  <ol class="d2">
+   <li><div><strong data-t="rg_d1">PDF descarregat: comprova’l</strong><p id="rgn"></p><div class="ra"><button class="bt s" type="button" id="rgs2" data-t="rg_d1b">Torna a descarregar-lo</button></div></div></li>
+   <li><div><strong data-t="rg_d2">Envia’l per correu, amb el PDF adjunt</strong><p data-t="rg_d2p">Copia l’adreça, enganxa-la en un correu nou i adjunta-hi el PDF que s’ha desat. L’adreça és albert.samper@urv.cat.</p><div class="ra"><button class="bt p" type="button" id="rgcp" data-t="rg_d2c">Copia el correu i envia’ns el document</button></div></div></li>
+  </ol>
+  <div class="ra"><button class="bt s" type="button" id="rgbk" data-t="rg_bk">Torna al formulari</button></div>
+ </div>
+ <div class="rdone" id="rgk" hidden>
+  <div class="rh"><h2 tabindex="-1" id="rgkh" data-t="rg_kh">Registre enviat. Moltes gràcies!</h2><button class="rx" type="button" data-x aria-label="Tanca">×</button></div>
+  <p data-t="rg_kp">Ja has acabat: no cal que enviïs cap correu. Si vols, desa’n una còpia.</p>
+  <div class="ra"><button class="bt p" type="button" id="rgks" data-t="rg_ks">Desa’n una còpia en PDF</button><button class="bt s" type="button" data-x data-t="rg_kc">Tanca</button></div>
+ </div>
+</dialog>
+<script>{{@text portada/idioma.js}}</script>
+<script>{{@text portada/capcalera.js}}</script>
+<script>{{@text portada/escriptori.js}}</script>
+<script>{{@text portada/examen.js}}</script>
+<script>{{@text portada/registre.js}}</script>
+</body>
+</html>
