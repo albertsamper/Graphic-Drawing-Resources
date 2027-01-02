@@ -24,6 +24,9 @@ h1,h2{font-family:Jost,Inter,sans-serif;font-weight:600;letter-spacing:-.02em;li
 #blocks button[aria-selected=true]{background:var(--bg);color:var(--ink)}
 #blocks button:hover:not([aria-selected=true]){background:rgba(255,255,255,.14)}
 main{padding:16px max(4vw,16px) 40px;max-width:calc(1400px + 8vw);margin:0 auto}
+.subs{display:flex;gap:4px;flex-wrap:wrap;margin-bottom:12px;border-bottom:1px solid var(--line)}.subs[hidden]{display:none}
+.subs button{border:0;border-bottom:3px solid transparent;background:none;color:var(--mute);font:600 15px Inter,sans-serif;padding:8px 14px;min-height:44px;cursor:pointer}
+.subs button:hover{color:var(--ink)}.subs button[aria-pressed=true]{color:var(--ink);border-bottom-color:var(--acc)}
 .lessons{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px}
 .lessons button{border:1px solid var(--line);background:var(--bg);color:var(--ink);font:500 15px Inter,sans-serif;padding:8px 16px;border-radius:999px;cursor:pointer;min-height:44px}
 .lessons button:hover{border-color:var(--ink)}
@@ -96,6 +99,7 @@ input[type=range]::-moz-range-thumb{width:18px;height:18px;border-radius:50%;bac
 #blocks.gdm-l.gdm-r,.lessons.gdm-l.gdm-r{-webkit-mask-image:linear-gradient(90deg,transparent,#000 var(--gdm-f),#000 calc(100% - var(--gdm-f)),transparent);mask-image:linear-gradient(90deg,transparent,#000 var(--gdm-f),#000 calc(100% - var(--gdm-f)),transparent)}
 main{padding-top:12px}
 .lessons{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin:0 -16px 12px;padding:2px 16px}
+.subs{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}.subs button{flex:none;white-space:nowrap;font-size:14px;padding:8px 9px}.subs::-webkit-scrollbar{display:none}
 .lessons::-webkit-scrollbar,#blocks::-webkit-scrollbar{display:none}
 .lessons button{flex:none;white-space:nowrap;font-size:14px;min-height:42px;padding:6px 14px}
 .panel figcaption{max-width:calc(100% - 130px);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:15px}

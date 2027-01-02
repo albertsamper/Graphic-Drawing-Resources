@@ -11,7 +11,7 @@ const segInS=(e,pls)=>{const iv=segIn(e.a,e.b,pls);return iv&&iv[1]-iv[0]>1e-6?[
 function iLine(A,B){const L=[];A.F.forEach(f=>{const P=clipC(f.p,B.pl);P.forEach((p,i)=>{const q=P[(i+1)%P.length];if(len(sub(p,q))<1e-7)return;if(B.pl.some(pl=>Math.abs(dot(pl.n,p)-pl.d)<1e-7&&Math.abs(dot(pl.n,q)-pl.d)<1e-7))L.push({a:p,b:q})})});return L}
 /* u: macla (unió), d: buidat (A menys B), c: sòlid comú */
 function BOOL(A,B,op){const F=[],E=[],I=iLine(A,B);
-  const fo=(X,Y)=>X.F.forEach(f=>minusC(f.p,Y.pl).forEach(p=>F.push({p,n:f.n}))),fi=(X,Y,r)=>X.F.forEach(f=>{const p=clipC(f.p,Y.pl);if(p.length>=3)F.push(r?{p:p.slice().reverse(),n:mul(f.n,-1)}:{p,n:f.n})});
+  const fo=(X,Y)=>X.F.forEach(f=>minusC(f.p,Y.pl).forEach(p=>F.push({p,n:f.n,s:f.s}))),fi=(X,Y,r)=>X.F.forEach(f=>{const p=clipC(f.p,Y.pl);if(p.length>=3)F.push(r?{p:p.slice().reverse(),n:mul(f.n,-1),s:f.s}:{p,n:f.n,s:f.s})});
   const eo=(X,Y)=>X.E.forEach(e=>E.push(...segOut(e,Y.pl))),ei=(X,Y)=>X.E.forEach(e=>E.push(...segInS(e,Y.pl)));
   if(op==='u'){fo(A,B);fo(B,A);eo(A,B);eo(B,A)}else if(op==='d'){fo(A,B);fi(B,A,1);eo(A,B);ei(B,A)}else{fi(A,B);fi(B,A);ei(A,B);ei(B,A)}
   return{F,E:E.concat(I),I}}

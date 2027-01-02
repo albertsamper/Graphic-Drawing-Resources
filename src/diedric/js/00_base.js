@@ -17,5 +17,6 @@ const GC={},memo=(k,f)=>GC[k]||(GC[k]=f());
 const rng=s=>{s=(Math.abs(s|0)%2147483646)+1;return()=>(s=s*16807%2147483647)/2147483647};
 const pick=(r,a)=>a[Math.floor(r()*a.length)];
 const LF=nrm([-.45,.75,.9]);
-const tone=n=>{const d=dot(nrm(n),LF);return d>0?mix(C.objd,C.obj,.3+.7*d):C.objd};
+let TNT=null;/* color que distingeix un sòlid */
+const tone=n=>{const d=dot(nrm(n),LF),c=d>0?mix(C.objd,C.obj,.3+.7*d):C.objd;return TNT?mix(c,TNT,.5):c};
 

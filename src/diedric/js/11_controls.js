@@ -10,7 +10,7 @@ const LEG=[['ink','Arestes vistes (contínues) i ocultes (discontínues); noves 
 const BL=[{n:'Fonaments',i:'<path d="M2 14h24"/><circle cx="14" cy="7" r="2.2"/><circle cx="14" cy="21" r="2.2"/><path d="M14 9.5v9" stroke-dasharray="2 2"/>'},
   {n:'Operacions',i:'<path d="M2 15h24"/><path d="M6 24l16-6"/><path d="M6 10l16-6" stroke-dasharray="2 2"/><path d="M22 4a10 10 0 0 1 0 14" />'},
   {n:'Interseccions',i:'<path d="M3 22L13 6l12 6-10 14z"/><path d="M2 12l24 6" />'},
-  {n:'Poliedres',i:'<path d="M14 3l10 6v10l-10 6-10-6V9z"/><path d="M4 9l10 6 10-6M14 15v10"/>'},
+  {n:'Poliedres',sb:['Aspectes generals','Desenvolupaments i construccions'],i:'<path d="M14 3l10 6v10l-10 6-10-6V9z"/><path d="M4 9l10 6 10-6M14 15v10"/>'},
   {n:'Generador',i:'<rect x="4" y="4" width="20" height="20" rx="4"/><circle cx="10" cy="10" r="1.7" fill="currentColor"/><circle cx="14" cy="14" r="1.7" fill="currentColor"/><circle cx="18" cy="18" r="1.7" fill="currentColor"/>'}];
 /* tros de recta dins d'un rectangle del dibuix */
 function seg2(p,d,r){let t0=-1e9,t1=1e9;[[d[0],p[0],r[0],r[1]],[d[1],p[1],r[2],r[3]]].forEach(([dd,pp,lo,hi])=>{if(Math.abs(dd)<1e-12){if(pp<lo||pp>hi){t0=1;t1=0}return}let a=(lo-pp)/dd,b=(hi-pp)/dd;if(a>b)[a,b]=[b,a];t0=Math.max(t0,a);t1=Math.min(t1,b)});return t1>t0?[[p[0]+d[0]*t0,p[1]+d[1]*t0],[p[0]+d[0]*t1,p[1]+d[1]*t1]]:null}

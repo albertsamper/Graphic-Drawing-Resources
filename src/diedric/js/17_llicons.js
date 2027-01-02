@@ -446,6 +446,8 @@ L2({id:'ips',bk:2,t:'Intersecció de pla i sòlid: seccions planes',l1:'Model a 
    if(v.st>=5&&ns>=3){m.sec.forEach((p,i)=>{gln(S,VP(W,m.secR[i]),VP(VH,m.secR[i]),.7);gln(S,VP(VH,p),VP(VH,m.secR[i]),.7,1)});const P=m.secR.map(p=>VP(VH,p));pg(S,P,A(C.acc,.2),null);P.forEach((p,i)=>{ln(S,p,P[(i+1)%ns],C.acc,2.6);pt(S,p,C.acc,'('+(i+1)+')₁',2.8)});tx(S,P[0],'secció en VM',C.acc,[10,14])}},
  out:(v,m)=>[['Vèrtexs de la secció',String(m.sec.length)],['Àrea de la secció (VM)',m.sec.length>=3?f2(parea(m.sec))+' m²':'—'],['Pendent del pla',fg(v.ph)]]}),
 
+L_ISS,
+
 L2({id:'pol',bk:3,t:'Poliedres: nomenclatura, Euler, desenvolupament i seccions',l1:'El poliedre a l’espai',l2:'Projeccions i desenvolupament',cam:[-.55,.32],np:v=>v.st===2||v.st===4,
  cap:'Un poliedre és un sòlid limitat per polígons. Els cinc poliedres regulars convexos, o platònics, tenen totes les cares regulars i iguals, i el mateix nombre de cares a cada vèrtex. Tots compleixen el teorema d’Euler, C + V = A + 2. La secció principal, que fa un pla de simetria, en dona les mides clau. La secció mitjana passa pel centre i és un polígon regular.',
  steps:T_POL,leg:[['ink','Arestes vistes (contínues) i ocultes (discontínues)'],['acc','Cara, aresta i vèrtex destacats; seccions'],['gr','Construcció auxiliar i referències'],['mute','Pla de la secció']],
@@ -503,14 +505,14 @@ L2({id:'reg',bk:3,t:'Poliedres regulars i projeccions característiques',l1:'El 
  out:(v,m)=>{const z=Math.max(...m.B.V.map(p=>p[2])),c=RPC[v.pk];return[['Cares · arestes · vèrtexs',c.join(' · ')],['Alçada',f2(z)+' m'],['Poliedre',RPN[v.pk]]]}}),
 
 L_ARQ,L_TRI,
-L2({id:'mac',bk:3,t:'Macla, buidat i sòlid comú',l1:'Model a l’espai',l2:'Dièdric directe',cam:[-.6,.38],
+L2({id:'mac',bk:-1,to:'iss',t:'Macla, buidat i sòlid comú',l1:'Model a l’espai',l2:'Dièdric directe',cam:[-.6,.38],
  cap:'Quan dos sòlids es penetren, les seves superfícies s’intersequen en la línia d’intersecció. A partir d’aquesta línia es poden obtenir tres sòlids: la macla (la unió de tots dos), el buidat (el primer menys el segon) i el sòlid comú (la part que comparteixen). La línia és la mateixa en els tres casos; el que canvia són les arestes i les cares que queden. Per trobar-ne els punts fem canvis de pla que deixen de cantell les cares travessades.',
  steps:v=>MACTX(v,0),leg:LEG,
  c:[STP('Enunciat','Canvi de pla','Punts de la intersecció','Línia d’intersecció','Resultat'),sg('op','Operació',[['u','Macla'],['d','Buidat (A − B)'],['c','Sòlid comú']],'u'),sg('cb','Sòlids',[['pp','Dos prismes'],['pq','Prisma i piràmide'],['cc','Dos cubs'],['oc','Cub i octaedre']],'pp'),sl('dx','Desplaçament de B',-1.5,1.5,.25,0,'m'),sl('rot','Gir de B en projecció horitzontal',0,60,5,20,'°'),PRP],
  mk:v=>MACM(v),d3(S,m,v){MAC3(S,m,v,[1,2,3,4])},d2(S,m,v){MAC2(S,m,v,0,[1,2,3,4])},
  out:(v,m)=>[['Operació',{u:'Macla (unió)',d:'Buidat: A menys B',c:'Sòlid comú'}[v.op]],['Vèrtexs de la línia d’intersecció',String(m.pts.length)]]}),
 
-L2({id:'ipr',bk:3,t:'Intersecció entre prismes',l1:'Model a l’espai',l2:'Dièdric directe',cam:[-.6,.35],
+L2({id:'ipr',bk:-1,to:'iss',t:'Intersecció entre prismes',l1:'Model a l’espai',l2:'Dièdric directe',cam:[-.6,.35],
  cap:'La intersecció de dos prismes és una línia poligonal tancada. Els seus vèrtexs són els punts on les arestes d’un prisma travessen les cares de l’altre. El prisma vertical ja és projectant a la projecció horitzontal. Amb un canvi de pla en la direcció de les arestes del prisma horitzontal, aquest també queda de punta, i tots els punts es llegeixen directament a la projecció horitzontal o a la nova projecció vertical.',
  steps:v=>MACTX(v,1),leg:LEG,
  c:[STP('Enunciat','Canvi de pla','Punts de la intersecció','Línia d’intersecció i visibilitat'),sg('n1','Prisma vertical',[[3,'Triangular'],[4,'Quadrat'],[5,'Pentagonal'],[6,'Hexagonal']],5),sg('n2','Prisma horitzontal',[[3,'Triangular'],[4,'Quadrat']],3),sl('ang','Direcció del prisma horitzontal en projecció horitzontal',0,60,5,20,'°'),sl('dy','Desplaçament lateral (mossegada o penetració)',-1.5,1.5,.25,0,'m'),sl('zc','Alçada de l’eix del prisma horitzontal',1.2,3,.1,2,'m'),PRP],
@@ -518,14 +520,14 @@ L2({id:'ipr',bk:3,t:'Intersecció entre prismes',l1:'Model a l’espai',l2:'Diè
  d3(S,m,v){MAC3(S,m,{...v,op:'u'},[1,2,3,3])},d2(S,m,v){MAC2(S,m,{...v,op:'u'},1,[1,2,3,3])},
  out:(v,m)=>[['Vèrtexs de la línia d’intersecció',String(m.pts.length)],['Tipus',m.loops>1?'Penetració (2 línies)':'Mossegada (1 línia)']]}),
 
-L2({id:'desq',bk:3,t:'Desenvolupament de piràmides',l1:'Model a l’espai',l2:'Dièdric directe i desenvolupament',cam:[-.6,.32],
+L2({id:'desq',bk:3,sb:1,t:'Desenvolupament de piràmides',l1:'Model a l’espai',l2:'Dièdric directe i desenvolupament',cam:[-.6,.32],
  cap:'Desenvolupar un sòlid vol dir estendre’n totes les cares sobre un pla, unides per les arestes i en veritable magnitud. A la piràmide, les arestes laterals es posen en veritable magnitud amb girs (a la projecció horitzontal, al voltant de l’eix vertical que passa pel vèrtex; a la projecció vertical, al voltant d’un eix de punta), i les cares formen un ventall de triangles. Si és truncada, girem la secció, que es veu de cantell, fins a tenir-la en veritable magnitud, i la portem al desenvolupament, on el seu contorn és la transformada.',
  steps:v=>v.gi==='p'?[T_DESQ[0],T_DESQP[0],T_DESQ[2],T_DESQ[3],T_DESQP[1]]:T_DESQ,leg:LEG,
  c:[STP('Enunciat','Girs de les arestes','Desenvolupament','Gir de la secció: VM','Transformada de la secció'),sg('so','Piràmide',[['q','Recta'],['o','Obliqua']],'q'),sl('n','Costats de la base',3,8,1,5,''),sl('h','Alçada',3,6,.5,4.5,'m'),sg('gi','Gir de les arestes',[['v','A la projecció horitzontal (eix vertical)'],['p','A la projecció vertical (eix de punta)']],'v'),ck('tr','Truncada per un pla de cantell',1),sl('zc','Altura del pla secant',1,4,.25,2.25,'m'),sl('ang','Pendent del pla secant',5,40,5,20,'°'),{...sl('k','Gir o desplegament',0,100,2,100,'%'),sh:v=>v.st>=1},PRP],anim:'k',au:[['k',[1,2,3,4]]],
  mk:v=>DQM(v),d3(S,m,v){DQ3(S,m,v)},d2(S,m,v){DQ2(S,m,v)},
  out:(v,m)=>[['Àrea lateral',f2(m.alat)+' m²'],['Arestes laterals en VM',(u=>u.length>3?'de '+f2(Math.min(...m.L))+' a '+f2(Math.max(...m.L))+' m':u.join(' · ')+' m')([...new Set(m.L.map(f2))])]]}),
 
-L2({id:'desp',bk:3,t:'Desenvolupament de prismes: secció recta',l1:'Model a l’espai',l2:'Dièdric directe i desenvolupament',cam:[-.6,.32],
+L2({id:'desp',bk:3,sb:1,t:'Desenvolupament de prismes: secció recta',l1:'Model a l’espai',l2:'Dièdric directe i desenvolupament',cam:[-.6,.32],
  cap:'Per desenvolupar un prisma fem servir la secció recta, perpendicular a les arestes: 1) seccionem el prisma amb un pla perpendicular a les arestes; 2) girem la secció, que es veu de cantell, fins que queda en veritable magnitud; 3) en rectifiquem el perímetre sobre una recta; 4) per cada punt tracem l’aresta en veritable magnitud, perpendicular a aquesta recta. N’estudiem tres casos: prisma recte, prisma en posició horitzontal o frontal, i prisma oblic.',
  steps:T_DESP,leg:LEG,
  c:[STP('Enunciat','Secció recta','Gir de la secció: VM','Perímetre rectificat','Desenvolupament'),sg('cs','Prisma',[['r','Recte'],['f','Frontal'],['h','Horitzontal'],['o','Oblic']],'f'),sl('n','Costats de la base',3,6,1,4,''),sl('L','Longitud de les arestes',3,5,.5,4,'m'),sl('ang','Inclinació de les arestes',40,75,5,55,'°'),sl('th','Direcció de les arestes en projecció horitzontal',20,60,5,35,'°'),{...sl('k','Gir o desplegament',0,100,2,100,'%'),sh:v=>v.st>=2},PRP],anim:'k',au:[['k',[2,3,4]]],

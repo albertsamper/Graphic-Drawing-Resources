@@ -20,17 +20,19 @@ function stepA(){const v=VAL[cur.id];cancelAnimationFrame(anim);anim=0;let go=fa
 function setCam(){cam.yaw=cur.cam?cur.cam[0]:-.5;cam.pitch=cur.cam?cur.cam[1]:.3;cam.z=1;v2.z=1;v2.x=0;v2.y=0}
 function nav(){
   $('#blocks').innerHTML=BL.map((b,i)=>`<button type="button" role="tab" data-b="${i}" aria-selected="${cur.bk===i}"><svg viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true">${b.i}</svg>${b.n}</button>`).join('');
-  const ls=LS.filter(l=>l.bk===cur.bk);$('#lessons').innerHTML=ls.map((l,i)=>`<button type="button" data-l="${l.id}" aria-pressed="${l===cur}"${l.ex?' class="ex"':''}>${l.ex?l.t:(i+1)+'. '+l.t}</button>`).join('')}
-function select(id,push){const l=LS.find(x=>x.id===id)||LS[0];cancelAnimationFrame(anim);anim=0;cur=l;setCam();
+  const sb=BL[cur.bk].sb;$('#subs').hidden=!sb;$('#subs').innerHTML=(sb||[]).map((n,i)=>`<button type="button" data-s="${i}" aria-pressed="${(cur.sb||0)===i}">${n}</button>`).join('');
+  const ls=LS.filter(l=>l.bk===cur.bk&&(l.sb||0)===(cur.sb||0));$('#lessons').innerHTML=ls.map((l,i)=>`<button type="button" data-l="${l.id}" aria-pressed="${l===cur}"${l.ex?' class="ex"':''}>${l.ex?l.t:(i+1)+'. '+l.t}</button>`).join('')}
+function select(id,push){let l=LS.find(x=>x.id===id)||LS[0];if(l.bk<0)l=LS.find(x=>x.id===l.to)||LS[0];/* lliçons que només fa servir el generador */cancelAnimationFrame(anim);anim=0;cur=l;setCam();
   $('#tt').textContent=l.t;$('#cap').textContent=l.cap;$('#key').innerHTML=l.key||'';$('#l1').textContent=l.l1;$('#l2').textContent=l.l2;
   $('#leg').innerHTML=(typeof l.leg==='function'?l.leg(VAL[l.id]):l.leg).map(([c,t])=>`<span><i style="background:var(--${c})"></i>${t}</span>`).join('');
   $('#play').hidden=!l.anim;nav();buildCtl();draw();if(push&&location.hash!=='#'+l.id)try{history.replaceState(null,'','#'+l.id)}catch(e){}}
 $('#blocks').addEventListener('click',e=>{const b=e.target.closest('[data-b]');if(b)select(LS.find(l=>l.bk===+b.dataset.b).id,1)});
+$('#subs').addEventListener('click',e=>{const b=e.target.closest('[data-s]');if(b)select(LS.find(l=>l.bk===cur.bk&&(l.sb||0)===+b.dataset.s).id,1)});
 $('#lessons').addEventListener('click',e=>{const b=e.target.closest('[data-l]');if(b)select(b.dataset.l,1)});
 $('#reset').onclick=()=>{cur.c.forEach(c=>VAL[cur.id][c.k]=c.v);dfV(VAL[cur.id]);setCam();syncCtl();draw()};
 $('#rv').onclick=()=>{setCam();draw()};
 $('#play').onclick=()=>{const v=VAL[cur.id];const au=AUT();if(au.length&&!au.some(a=>a[1].includes(v.st))){v.st=au[0][1][0];if(cur.on)cur.on(v,'st');stepA();syncCtl()}const c=cur.c.find(x=>x.k===cur.anim);if(!c)return;cancelAnimationFrame(anim);
-  const rm=matchMedia('(prefers-reduced-motion: reduce)').matches,from=v[c.k]>=c.max-(c.max-c.min)*.02?c.min:v[c.k],dur=2600*(c.max-from)/(c.max-c.min)+200,t0=performance.now();
+  const rm=matchMedia('(prefers-reduced-motion: reduce)').matches,from=v[c.k]>=c.max-(c.max-c.min)*.02?c.min:v[c.k],dur=(cur.anim==='k'&&cur.du||2600)*(c.max-from)/(c.max-c.min)+200,t0=performance.now();
   if(rm){v[c.k]=c.max;syncCtl();draw();return}
   const step=t=>{const k=Math.min(1,(t-t0)/dur),e=k<.5?2*k*k:1-((-2*k+2)**2)/2;v[c.k]=Math.round((from+(c.max-from)*e)/c.st)*c.st;syncCtl();render();if(k<1)anim=requestAnimationFrame(step);else anim=0};anim=requestAnimationFrame(step)};
 let drag=null;

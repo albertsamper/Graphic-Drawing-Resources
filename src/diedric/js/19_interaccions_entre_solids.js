@@ -7,7 +7,7 @@ function MACX(A0,B,op){const R2=BOOL(A0,B,op),pts=dedup(pierce(A0,B).concat(pier
 function MACM(v){const c=[0,-3],r=v.rot*R,d=[Math.cos(r),-Math.sin(r)];let A0,B;
   if(v.cb==='pq'){B=PIR(NG(4,1.6,[v.dx,-3],45+v.rot),0,[v.dx,-3,4.6]);A0=PRH(NG(3,1,[0,1.7],90),c,[1,-.15],6.4)}
   else if(v.cb==='cc'){A0=PRI(NG(4,1.85,c,45),0,2.6);B=TRS(REG('C','v',2.3,v.rot,v.dx,3),[0,0,.5])}
-  else if(v.cb==='oc'){A0=PRI(NG(4,1.95,c,45),.4,2.8);B=TRS(REG('O','v',3.2,v.rot,v.dx,3),[0,0,-.12])}
+  else if(v.cb==='oc'){const s=1.95*Math.SQRT2;B=REG('O','v',3,v.rot,v.dx,3);const z=B.V.map(p=>p[2]);A0=PRI(NG(4,1.95,c,45),(Math.min(...z)+Math.max(...z)-s)/2,s)}
   else{A0=PRI(NG(4,1.5,c,45),0,3.6);B=PRH(NG(3,1.15,[0,1.8],90),[v.dx,-3],d,6.4)}
   return MACX(A0,B,v.op)}
 /* canvi de pla per a la intersecció: cada punt és on una aresta travessa una cara; es llegeix directament a la vista on aquesta cara és de cantell.
