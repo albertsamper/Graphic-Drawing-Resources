@@ -446,15 +446,15 @@ L2({id:'ips',bk:2,t:'Intersecció de pla i sòlid: seccions planes',l1:'Model a 
    if(v.st>=5&&ns>=3){m.sec.forEach((p,i)=>{gln(S,VP(W,m.secR[i]),VP(VH,m.secR[i]),.7);gln(S,VP(VH,p),VP(VH,m.secR[i]),.7,1)});const P=m.secR.map(p=>VP(VH,p));pg(S,P,A(C.acc,.2),null);P.forEach((p,i)=>{ln(S,p,P[(i+1)%ns],C.acc,2.6);pt(S,p,C.acc,'('+(i+1)+')₁',2.8)});tx(S,P[0],'secció en VM',C.acc,[10,14])}},
  out:(v,m)=>[['Vèrtexs de la secció',String(m.sec.length)],['Àrea de la secció (VM)',m.sec.length>=3?f2(parea(m.sec))+' m²':'—'],['Pendent del pla',fg(v.ph)]]}),
 
-L2({id:'pol',bk:3,t:'Poliedres: nomenclatura, Euler i secció principal',l1:'El poliedre a l’espai',l2:'Projeccions horitzontal i vertical',cam:[-.55,.32],np:v=>v.st===2||v.st===4,
+L2({id:'pol',bk:3,t:'Poliedres: nomenclatura, Euler i secció principal',l1:'El poliedre a l’espai',l2:'Projeccions horitzontal i vertical',cam:[-.55,.32],np:v=>v.st===2,
  cap:'Un poliedre és un sòlid limitat per polígons. Els cinc poliedres regulars convexos, o platònics, tenen totes les cares regulars i iguals, i el mateix nombre de cares a cada vèrtex. Tots compleixen el teorema d’Euler, C + V = A + 2. La secció principal, que fa un pla de simetria, en dona les mides clau.',
  steps:T_POL,leg:[['ink','Arestes vistes (contínues) i ocultes (discontínues)'],['acc','Cara, aresta i vèrtex destacats; secció principal'],['mute','Pla de la secció']],
- c:[STP('Nomenclatura','Teorema d’Euler','Els cinc platònics','Secció principal','Les cinc seccions'),sg('pk','Poliedre',[['T','Tetraedre'],['C','Cub'],['O','Octaedre'],['D','Dodecaedre'],['I','Icosaedre']],'C'),{...sl('d','Desenvolupament del poliedre triat',0,100,2,60,'%'),sh:v=>v.st===2},sl('a','Aresta',1.5,3,.25,2.25,'m'),PRP],
- anim:'d',mk:v=>POLS(v.pk,v.a),fr:v=>v.st===2||v.st===4?v:({...v,a:3}),
- d3(S,m,v){if(v.st===2||v.st===4){PLAT3(S,v);return}vlab3(S,m.B.V);if(v.st===3){sol3(S,m.B,{pr:!!v.pr,a:.55});pg(S,m.sec,A(C.acc,.5),C.acc,2.4,2);pg(S,m.sec.map(fV),A(C.acc,.28),C.acc,2,1);m.sec.forEach(p=>gln(S,p,fV(p),.7));const xs=m.B.V.map(p=>p[0]),zs=m.B.V.map(p=>p[2]),y=m.yc;pg(S,[[Math.min(...xs)-.6,y,-.2],[Math.max(...xs)+.6,y,-.2],[Math.max(...xs)+.6,y,Math.max(...zs)+.6],[Math.min(...xs)-.6,y,Math.max(...zs)+.6]],A(C.mute,.12),A(C.mute,.5),1,1);return}
+ c:[STP('Nomenclatura','Teorema d’Euler','Els cinc platònics','Secció principal'),sg('pk','Poliedre',[['T','Tetraedre'],['C','Cub'],['O','Octaedre'],['D','Dodecaedre'],['I','Icosaedre']],'C'),{...sl('d','Desenvolupament del poliedre triat',0,100,2,60,'%'),sh:v=>v.st===2},sl('a','Aresta',1.5,3,.25,2.25,'m'),PRP],
+ anim:'d',mk:v=>POLS(v.pk,v.a),fr:v=>v.st===2?v:({...v,a:3}),
+ d3(S,m,v){if(v.st===2){PLAT3(S,v);return}vlab3(S,m.B.V);if(v.st===3){sol3(S,m.B,{pr:!!v.pr,a:.55});pg(S,m.sec,A(C.acc,.5),C.acc,2.4,2);pg(S,m.sec.map(fV),A(C.acc,.28),C.acc,2,1);m.sec.forEach(p=>gln(S,p,fV(p),.7));const xs=m.B.V.map(p=>p[0]),zs=m.B.V.map(p=>p[2]),y=m.yc;pg(S,[[Math.min(...xs)-.6,y,-.2],[Math.max(...xs)+.6,y,-.2],[Math.max(...xs)+.6,y,Math.max(...zs)+.6],[Math.min(...xs)-.6,y,Math.max(...zs)+.6]],A(C.mute,.12),A(C.mute,.5),1,1);return}
    sol3(S,m.B,{pr:!!v.pr});if(v.st===0){pg(S,m.f.p,A(C.acc,.45),null,1,2);ln(S,m.e.a,m.e.b,C.acc,4);pt(S,m.vx,C.acc,'',5.5);tx(S,cen(m.f.p),'cara',C.acc,[0,0],'center');tx(S,lerp(m.e.a,m.e.b,.5),'aresta',C.acc,[8,-10]);tx(S,m.vx,'vèrtex',C.acc,[10,24])}
    if(v.st===1)m.B.V.forEach(p=>pt(S,p,C.acc,'',3))},
- d2(S,m,v){if(v.st===2||v.st===4){(v.st===2?PLAT2:SEC5)(S,v);return}
+ d2(S,m,v){if(v.st===2){PLAT2(S,v);return}
    sol2(S,m.B,{a:v.st===3?.6:1});if(v.st<=1)m.B.V.forEach(p=>gln(S,pH(p),pV(p),.25));
    if(v.st===0){[pH,pV].forEach(pj=>{pg(S,m.f.p.map(pj),A(C.acc,.3),null);ln(S,pj(m.e.a),pj(m.e.b),C.acc,3.4);pt(S,pj(m.vx),C.acc,'',4.4)})}
    if(v.st!==2){vlab2(S,m.B.V,pH,'₁',v.st===1?C.acc:C.ink);if(v.st!==3)vlab2(S,m.B.V,pV,'₂',v.st===1?C.acc:C.ink)}
@@ -463,7 +463,7 @@ L2({id:'pol',bk:3,t:'Poliedres: nomenclatura, Euler i secció principal',l1:'El 
      const xr=Math.max(...P.map(p=>p[0]))+2.4,yt=Math.max(...P.map(p=>p[1]))+.3;if(m.si.D.length)pt(S,[xr+5.2,yt],'rgba(0,0,0,0)','',0);m.si.D.forEach((s,i)=>{const p=pV(s.p),q=pV(s.q),mk=lerp(p.concat(0),q.concat(0),.25+.5*i/Math.max(1,m.si.D.length)).slice(0,2);ln(S,p,q,C.gr,2,1);tx(S,mk,'D'+(i+1),C.gr,[0,0],'center');tx(S,[xr,yt-.5*i],'D'+(i+1)+': '+s.t+' '+f2(s.L),C.gr,[0,0])});
      const top=P.reduce((a,b)=>b[1]>a[1]?b:a);tx(S,top,'secció principal en VM',C.acc,[0,-30],'center')}},
  out:(v,m)=>{const c=RPC[v.pk];if(v.st===1)return[['Cares (C)',String(c[0])],['Vèrtexs (V)',String(c[2])],['Arestes (A)',String(c[1])],['C + V = A + 2',(c[0]+c[2])+' = '+(c[1]+2)]];
-   if(v.st===4)return['T','C','O','D','I'].map(k=>{const q=POLS(k,v.a);return[RPN[k],q.sn+': '+q.si.cs]});if(v.st===2)return[['Cares regulars',m.fc],['Cares per vèrtex',String(m.fv)],['Angle diedre',fg(m.dh)]];
+   if(v.st===2)return[['Cares regulars',m.fc],['Cares per vèrtex',String(m.fv)],['Angle diedre',fg(m.dh)]];
    if(v.st===3)return[['Secció principal',m.sn],['Costats',m.si.cs],['Diagonals per l’eix',m.si.cd||'—']];
    return[['Poliedre',RPN[v.pk]],['Cares · vèrtexs · arestes',c[0]+' · '+c[2]+' · '+c[1]],['Angle diedre',fg(m.dh)]]}}),
 
