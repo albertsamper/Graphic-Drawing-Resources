@@ -59,7 +59,7 @@ main{padding:16px max(4vw,16px) 40px;max-width:calc(1400px + 8vw);margin:0 auto}
 .seg{display:flex;flex-wrap:wrap;gap:6px;padding:4px 0}
 .seg button{min-height:40px;padding:0 12px;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font:500 14px Inter,sans-serif;cursor:pointer}
 .seg button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
-.chk{display:flex;align-items:center;gap:10px;min-height:44px;font-size:15px;cursor:pointer}
+.chk{display:flex;align-items:center;gap:10px;min-height:44px;font-size:15px;cursor:pointer}.chk[hidden]{display:none}
 .chk input{width:20px;height:20px;accent-color:var(--band)}
 .btns{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap}
 .btn.x{border-color:var(--band)}

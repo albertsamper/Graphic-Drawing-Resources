@@ -8,16 +8,17 @@ function POLS(k,a){return memo('pols|'+k+'|'+a,()=>{let V=RPV[k].map(p=>p.slice(
   let dh=180;B.E.forEach(x=>{const fs=B.F.filter(g=>g.p.some(p=>len(sub(p,x.a))<1e-6)&&g.p.some(p=>len(sub(p,x.b))<1e-6));if(fs.length===2)dh=Math.min(dh,180-Math.acos(Math.max(-1,Math.min(1,dot(fs[0].n,fs[1].n))))/R)});
   return{B,yc,sec,f,e:ed,vx:f.p[1],dh,fc:{T:'4 triangles',C:'6 quadrats',O:'8 triangles',D:'12 pentàgons',I:'20 triangles'}[k],fv:{T:3,C:3,O:4,D:3,I:5}[k],
     sn:{T:'Triangle isòsceles',C:'Rectangle',O:'Rombe',D:'Hexàgon',I:'Hexàgon'}[k],si:secInfo(B,sec,a),bx:box(V2,1.2)}})}
-/* els cinc platònics en colors: el triat es desplega sobre el pla de terra i els altres l'envolten */
-const PLN5='TCODI',PTXT={T:['foc','autodual'],C:['terra','dual: octaedre'],O:['aire','dual: cub'],D:['univers','dual: icosaedre'],I:['aigua','dual: dodecaedre']};
+/* desenvolupament del poliedre triat: una cara queda sobre el PH i les altres giren al voltant de les arestes */
 const PLF=(k,a)=>memo('plf|'+k+a,()=>{let e=1e9;const V0=RPV[k];V0.forEach((p,i)=>V0.forEach((q,j)=>{if(j>i)e=Math.min(e,len(sub(p,q)))}));let F=hull3(V0.map(p=>mul(p,a/e))).map(p=>({p,n:newell(p)}));const q=rot3(F[0].n,[0,0,-1]);F=F.map(f=>({p:f.p.map(q),n:q(f.n)}));const z=Math.min(...F.flatMap(f=>f.p.map(p=>p[2]))),ed=sub(F[0].p[1],F[0].p[0]),t=-Math.atan2(ed[1],ed[0]),r=p=>rotAx(p,[0,0,0],[0,0,1],t);return F.map(f=>({p:f.p.map(p=>r([p[0],p[1],p[2]-z])),n:r(f.n)}))});
-const PLR=(k,r)=>{const c={T:.612,C:.866,O:.707,D:1.401,I:.951}[k];return r/c};/* aresta per a un radi circumscrit r */
-function PLAT3(S,v){const R5=[...PLN5].filter(k=>k!==v.pk);
-  const F=PLF(v.pk,PLR(v.pk,1.7)),N=NETT('pl'+v.pk,F),U=UNF(N,v.d/100).map(f=>({...f,p:f.p.map(p=>add(p,[0,-5.2,0]))})),W=6.4;pg(S,[[-W-1.4,-9.8,0],[W+1.4,-9.8,0],[W+1.4,1,0],[-W-1.4,1,0]],A(mix(C.panel,C.mute,.35),.35),A(C.mute,.4),1,1);drwU(S,U);
-  R5.forEach((k,i)=>{const c=[[-7.4,-4.4,3.9,6.5][i],[-3.4,-.2,-.6,-4][i],0];solC(S,PLF(k,PLR(k,1.15)).map(f=>({...f,p:f.p.map(p=>add(p,c))})),p=>p,camD());tx(S,add(c,[0,-1.3,0]),RPN[k].replace(' (cub)',''),C.mute,[0,10],'center')})}
-function PLAT2(S,v){[...PLN5].forEach((k,i)=>{const r=1.25,x=i*3.7,on=k===v.pk,F=PLF(k,PLR(k,r)),q=p=>rotAx(p,[0,0,0],[0,0,1],.35);const H=F.map(f=>({p:f.p.map(q),n:q(f.n)})),V2={A:[[1,0,0],[0,.35,.937]]},d=[0,-.937,.35];solC(S,H,p=>[x+p[0],dot(p,V2.A[1])],d,{a:on?1:.5});
-    tx(S,[x,-.9],RPN[k].replace(' (cub)',''),on?C.acc:C.ink,[0,10],'center');[RPC[k][0]+' cares',RPC[k][2]+' vèrtexs',RPC[k][1]+' arestes',PTXT[k][1]].forEach((t,j)=>tx(S,[x,-.9],t,C.mute,[0,27+j*16],'center'))});
-  const F=PLF(v.pk,PLR(v.pk,1.5)),U=UNF(NETT('p2'+v.pk,F),1),P=U.flatMap(f=>f.p),xs=P.map(p=>p[0]),ys=P.map(p=>p[1]),o=[7.4-(Math.min(...xs)+Math.max(...xs))/2,-4.9-Math.max(...ys)];U.forEach(f=>pg(S,f.p.map(p=>[p[0]+o[0],p[1]+o[1]]),pcol(f.m,LF),C.ink,1.5));tx(S,[7.4,-4.9],'desenvolupament',C.acc,[0,-16],'center')}
+const DESN=k=>memo('des|'+k,()=>{const F=PLF(k,1),N=NETT('pl1'+k,F),f=UNF(N,1).flatMap(q=>q.p),m=i=>(Math.min(...f.map(p=>p[i]))+Math.max(...f.map(p=>p[i])))/2,o=[-m(0),-m(1),0],ev=[0,.25,.5,.75,1].flatMap(t=>UNF(N,t).flatMap(q=>q.p)).map(p=>add(p,o));return{N,o,ev,ar:F.reduce((s,q)=>s+parea(q.p),0)}});
+const DESU=(k,a,t)=>{const D=DESN(k);return UNF(D.N,t).map(f=>({...f,p:f.p.map(p=>mul(add(p,D.o),a))}))};
+function DES3(S,v){const D=DESN(v.pk),a=v.a,E=D.ev.map(p=>mul(p,a)),b=[0,1].map(i=>[Math.min(...E.map(p=>p[i]))-.15*a,Math.max(...E.map(p=>p[i]))+.15*a]),U=DESU(v.pk,a,v.d/100);
+  pg(S,[[b[0][0],b[1][0],0],[b[0][1],b[1][0],0],[b[0][1],b[1][1],0],[b[0][0],b[1][1],0]],A(mix(C.panel,C.mute,.35),.35),A(C.mute,.4),1,1);tx(S,[b[0][0],b[1][0],0],'PH',C.mute,[10,-6]);
+  E.forEach(p=>pt(S,p,'rgba(0,0,0,0)','',0));drwU(S,U);pg(S,U[D.N.ord[0]].p,A(C.acc,.16),C.acc,2.4,2)}
+function DES2(S,v){const D=DESN(v.pk),U=DESU(v.pk,v.a,1),q=p=>[p[0],p[1]],r=D.N.ord[0];U.forEach((f,i)=>{if(i!==r)pg(S,f.p.map(q),pcol(f.m,LF),C.ink,1.5)});const B=U[r].p.map(q);pg(S,B,pcol(U[r].m,LF),null);pg(S,B,A(C.acc,.3),C.acc,2.6,2);
+  tx(S,[B.reduce((s,p)=>s+p[0],0)/B.length,B.reduce((s,p)=>s+p[1],0)/B.length],'base',C.ink,[0,4],'center');
+  let e=null;U.forEach(f=>f.p.forEach((p,i)=>{const s=f.p[(i+1)%f.p.length],y=(p[1]+s[1])/2;if(!e||y<e.y-1e-6||(y<e.y+1e-6&&p[0]+s[0]>2*e.x)){const x=(p[0]+s[0])/2,c=f.p.reduce((a,q)=>add2(a,mul2(q,1/f.p.length)),[0,0]);e={x,y,p,s,u:nrm2(sub2([x,y],c))}}}));ln(S,q(e.p),q(e.s),C.acc,2.8);tx(S,[e.x,e.y],'aresta '+f2(v.a)+' m',C.acc,[e.u[0]*12,4-e.u[1]*18],e.u[0]<-.3?'right':e.u[0]>.3?'left':'center');
+  const Y=U.flatMap(f=>f.p.map(p=>p[1])),X=U.flatMap(f=>f.p.map(p=>p[0]));tx(S,[(Math.min(...X)+Math.max(...X))/2,Math.max(...Y)],'desenvolupament en VM',C.acc,[0,-18],'center')}
 /* què és cada costat i cada diagonal de la secció principal */
 function secInfo(B,P,a){const ex=(p,q)=>len(sub(p,q))<1e-6,isV=p=>B.V.some(v=>ex(v,p)),isM=p=>B.E.some(e=>ex(lerp(e.a,e.b,.5),p)),onF=p=>B.F.filter(f=>Math.abs(dot(f.n,p)-dot(f.n,f.p[0]))<1e-6),c=cen(B.V),n=P.length;
   const kind=(p,q,diag)=>{const L=len(sub(q,p));if(!diag&&B.E.some(e=>(ex(e.a,p)&&ex(e.b,q))||(ex(e.a,q)&&ex(e.b,p))))return'aresta';const fp=onF(p),cf=onF(q).some(f=>fp.includes(f)),vp=isV(p),vq=isV(q),mp=isM(p),mq=isM(q);
