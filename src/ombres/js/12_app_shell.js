@@ -1,5 +1,5 @@
 /* ---------- app shell ---------- */
-const VAL={};LS.forEach(l=>{VAL[l.id]={seed:7};l.c.forEach(c=>VAL[l.id][c.k]=c.v)});
+const VAL={};LS.forEach(l=>{VAL[l.id]={seed:7};l.c.forEach(c=>VAL[l.id][c.k]=c.v);dfV(VAL[l.id])});
 let cur=LS[0],pend=0,anim=0;
 const c1=$('#c1'),c2=$('#c2');
 function render(){const v=VAL[cur.id],S1=sc(),S2=sc();if(typeof cur.leg==='function')$('#leg').innerHTML=cur.leg(v).map(([c,t])=>`<span><i style="background:var(--${c})"></i>${t}</span>`).join('');
@@ -7,13 +7,13 @@ function render(){const v=VAL[cur.id],S1=sc(),S2=sc();if(typeof cur.leg==='funct
   r2(c2,S2,cur.b(v,S2));
   if(cur.steps)$('#key').innerHTML='<b>'+cur.c.find(x=>x.k==='st').o[v.st][1]+':</b> '+(typeof cur.steps==='function'?cur.steps(v):cur.steps)[v.st];$('#out').innerHTML=cur.o?cur.o(v).map(([k,x])=>`<div><b>${k}</b>${x}</div>`).join(''):''}
 const draw=()=>{if(!pend)pend=requestAnimationFrame(()=>{pend=0;render()})};
-function syncCtl(){const v=VAL[cur.id];cur.c.forEach(c=>{if(c.sh){const e=document.getElementById('c-'+c.k)||document.querySelector('#ctl [data-k="'+c.k+'"]'),r=e&&e.closest('.row');if(r)r.hidden=!c.sh(v)}});cur.c.forEach(c=>{if(c.t==='s'){$('#c-'+c.k).value=v[c.k];$('#o-'+c.k).textContent=fu(c.u,v[c.k])}else if(c.t==='c')$('#c-'+c.k).checked=!!v[c.k];else document.querySelectorAll(`[data-k="${c.k}"]`).forEach(b=>b.setAttribute('aria-pressed',String(c.o[+b.dataset.i][0]===v[c.k])))})}
+function syncCtl(){const v=VAL[cur.id];cur.c.forEach(c=>{if(c.sh){const e=document.getElementById('c-'+c.k)||document.querySelector('#ctl [data-k="'+c.k+'"]'),r=e&&e.closest('.row');if(r)r.hidden=!c.sh(v)}});cur.c.forEach(c=>{if(c.t==='s'){$('#c-'+c.k).value=v[c.k];$('#o-'+c.k).textContent=fu(c.u,v[c.k])}else if(c.t==='d')dfY(c,v);else if(c.t==='c')$('#c-'+c.k).checked=!!v[c.k];else document.querySelectorAll(`[data-k="${c.k}"]`).forEach(b=>b.setAttribute('aria-pressed',String(c.o[+b.dataset.i][0]===v[c.k])))})}
 function buildCtl(){$('#ctl').innerHTML=cur.c.map(c=>c.t==='s'?`<div class="row"><label for="c-${c.k}">${c.l}</label><input id="c-${c.k}" type="range" min="${c.min}" max="${c.max}" step="${c.st}"><output id="o-${c.k}" for="c-${c.k}"></output></div>`
-  :c.t==='c'?`<label class="chk"><input type="checkbox" id="c-${c.k}">${c.l}</label>`
+  :c.t==='d'?dfH(c):c.t==='c'?`<label class="chk"><input type="checkbox" id="c-${c.k}">${c.l}</label>`
   :`<div class="row segrow"><span class="lab">${c.l}</span><div class="seg" role="group" aria-label="${c.l}">${c.o.map((o,i)=>`<button type="button" data-k="${c.k}" data-i="${i}">${o[1]}</button>`).join('')}</div></div>`).join('');
   const bt=$('#btns');bt.querySelectorAll('.x').forEach(e=>e.remove());(cur.btn||[]).forEach(([l,f],i)=>{const b=document.createElement('button');b.className='btn x'+(i?'':' pri');b.type='button';b.textContent=l;b.onclick=()=>{f(VAL[cur.id]);syncCtl();draw()};bt.insertBefore(b,$('#reset'))});
   syncCtl()}
-$('#ctl').addEventListener('input',e=>{const t=e.target,k=t.id.slice(2),c=cur.c.find(x=>x.k===k);if(!c)return;VAL[cur.id][k]=c.t==='c'?(t.checked?1:0):+t.value;if(cur.on)cur.on(VAL[cur.id],k);syncCtl();draw()});
+$('#ctl').addEventListener('input',e=>{const t=e.target,k=t.id.slice(2),c=cur.c.find(x=>x.k===k);if(!c)return;if(c.t==='d'){const v=VAL[cur.id];v[k]=+t.value;if(dfV(v)){v.st=0;syncCtl();draw()}else dfY(c,v);return}VAL[cur.id][k]=c.t==='c'?(t.checked?1:0):+t.value;if(cur.on)cur.on(VAL[cur.id],k);syncCtl();draw()});
 $('#ctl').addEventListener('click',e=>{const b=e.target.closest('[data-k]');if(!b)return;const c=cur.c.find(x=>x.k===b.dataset.k);VAL[cur.id][c.k]=c.o[+b.dataset.i][0];if(cur.on)cur.on(VAL[cur.id],c.k);syncCtl();draw()});
 function setCam(){cam.yaw=cur.cam?cur.cam[0]:-.5;cam.pitch=cur.cam?cur.cam[1]:.3;cam.z=1;v2.z=1;v2.x=0;v2.y=0}
 function nav(){
@@ -25,7 +25,7 @@ function select(id,push){const l=LS.find(x=>x.id===id)||LS[0];cancelAnimationFra
   $('#play').hidden=!l.anim;nav();buildCtl();draw();if(push&&location.hash!=='#'+l.id)try{history.replaceState(null,'','#'+l.id)}catch(e){}}
 $('#blocks').addEventListener('click',e=>{const b=e.target.closest('[data-b]');if(b)select(LS.find(l=>l.bk===+b.dataset.b).id,1)});
 $('#lessons').addEventListener('click',e=>{const b=e.target.closest('[data-l]');if(b)select(b.dataset.l,1)});
-$('#reset').onclick=()=>{cur.c.forEach(c=>VAL[cur.id][c.k]=c.v);setCam();syncCtl();draw()};
+$('#reset').onclick=()=>{cur.c.forEach(c=>VAL[cur.id][c.k]=c.v);dfV(VAL[cur.id]);setCam();syncCtl();draw()};
 $('#rv').onclick=()=>{setCam();draw()};
 $('#play').onclick=()=>{const c=cur.c.find(x=>x.k===cur.anim),v=VAL[cur.id];if(!c)return;cancelAnimationFrame(anim);
   const rm=matchMedia('(prefers-reduced-motion: reduce)').matches,from=v[c.k]>=c.max-(c.max-c.min)*.02?c.min:v[c.k],dur=2600*(c.max-from)/(c.max-c.min)+200,t0=performance.now();

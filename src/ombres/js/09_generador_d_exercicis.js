@@ -1,6 +1,6 @@
 /* ---------- generador d'exercicis ---------- */
 const LVN=['','Un prisma','Composició de prismes','Amb voladís o porxo','Amb cobertes inclinades','Edificis'];
-/* dificultat 5: un edifici, girat en projecció horitzontal segons la complexitat */
+/* dificultat 5: un edifici, girat en projecció horitzontal segons la dificultat */
 function gArq(r,cx,tp){const k=pick(r,cx<=1?['casa','torre','esg']:cx===2?['capella','mirador','pav']:cx===3?['temple','masia','pont']:cx===4?['masia','pont','nau']:['basil','conj','nau']),
     S0=arqO(k,pick(r,tp==='D'?(cx>=5?[30,60]:cx>=4?[0,90]:[0,90]):[0,90,180])),q=bxO(S0);let az,al;if(tp==='D'&&cx<=3){az=225;al=AL45}else if(tp==='D'){az=pick(r,[210,225,240]);al=pick(r,[30,AL45,40])}else{az=pick(r,[120,135,150,160,290,305,320]);al=pick(r,[30,35,40,45])}
   const sol=tp==='D'?mvO(S0,[0,-q[1][1]-pick(r,[.5,1,2]),0]):S0,walls=tp==='D'?[{ax:'y',at:0}]:[],sg=SUN(az,al),poles=[];if(tp==='A'&&cx>=4)walls.push(sg[0]<0?{ax:'x',at:q[0][1]+2}:{ax:'y',at:q[1][1]+2});

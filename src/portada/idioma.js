@@ -16,7 +16,7 @@ n3:'Sombras',d3:'Sombra propia y arrojada con luz solar en axonometría, en dié
 n4:'Cubiertas',d4:'Sistema acotado: pendiente e intervalo, faldones, cumbreras, limatesas y limahoyas, plantas de examen y generador de ejercicios.',
 cta1:'Empieza por el diédrico →',cta2:'¿Por dónde empiezo?',cta3:'Diseña un examen',
 xm_h:'Diseña un examen',xm_l:'Elige los ejercicios, la dificultad y cuántos quieres. Salen dos PDF: uno con todos los enunciados y otro con las soluciones y los criterios de corrección.',
-xm_1:'Elige los ejercicios',xm_lv:'Dificultad',xm_cx:'Complejidad',xm_q:'Cuántos',xm_add:'Añadir al examen',xm_2:'Tu examen',
+xm_1:'Elige los ejercicios',xm_lv:'Dificultad',xm_d0:'Fácil',xm_d1:'Difícil',xm_q:'Cuántos',xm_add:'Añadir al examen',xm_2:'Tu examen',
 xm_e:'Todavía no hay ningún ejercicio. Añade alguno, o empieza con un modelo y cámbialo como quieras.',xm_pb:'Modelo de bachillerato y PAU',xm_pu:'Modelo de universidad',
 xm_cr:'Añadir los criterios de corrección al PDF de soluciones',xm_d:'Título, fecha, indicaciones y criterios (opcional)',xm_ti:'Título',xm_ce:'Centro, asignatura y curso',xm_da:'Fecha',xm_du:'Duración',xm_in:'Indicaciones para el alumnado',xm_po:'Incluir una portada con la lista de ejercicios y la puntuación',
 xm_ge:'Descargar los enunciados (PDF)',xm_gs:'Descargar las soluciones (PDF)',

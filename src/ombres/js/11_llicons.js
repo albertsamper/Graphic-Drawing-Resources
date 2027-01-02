@@ -108,12 +108,12 @@ LZ({id:'dii',bk:2,t:'Element inclinat sobre un altre inclinat',vw:'D',l1:'Model 
  sc:v=>{const[az,al]=sunD(v),x0=3+v.sp;return{az,al,sol:[GAB(0,-7,3,-3,0,v.zE,v.zE+2*Math.tan(v.p*R),'x'),INC(v.rc,x0,-7,x0+5,-1,1.5,25,v.or)],walls:[{ax:'y',at:0}]}}}),
 
 {id:'gen',bk:3,t:'Exercici aleatori',ex:1,l1:'Model a l’espai',l2:'Dibuix de l’exercici',cam:[-.6,.35],
- cap:'Exercicis d’ombres nous cada vegada, en axonometria o en dièdric. La dificultat canvia el volum: 1 un prisma, 2 composicions de prismes, 3 amb un voladís o un porxo, 4 amb cobertes inclinades a una o dues aigües, 5 edificis de diversos cossos, amb patis, porxos, ponts i cobertes inclinades, que creixen amb la complexitat. La complexitat hi afegeix peces, un pal o una paret que rep l’ombra, i canvia la direcció de la llum. Intenta resoldre’l en paper abans de mirar la solució.',
+ cap:'Exercicis d’ombres nous cada vegada, en axonometria o en dièdric. En moure la barra de dificultat, el volum passa d’un prisma a composicions de prismes, voladissos i porxos, cobertes inclinades i, al final, edificis de diversos cossos amb patis i ponts. També hi pot haver més peces, un pal o una paret que rep l’ombra, i canvia la direcció de la llum. Intenta resoldre’l en paper abans de mirar la solució.',
  steps:v=>v.tp==='A'?SA:SD,leg:LEG,
- c:[STP,DIF,sg('tp','Sistema',[['A','Axonomètric'],['D','Dièdric']],'A'),sg('lv','Dificultat',[[1,'1'],[2,'2'],[3,'3'],[4,'4'],[5,'5']],2),sg('cx','Complexitat',[[1,'1'],[2,'2'],[3,'3'],[4,'4'],[5,'5']],2)],
- btn:[['Nou exercici',v=>{v.seed=NS();v.st=0}],['− Dificultat',v=>{v.lv=Math.max(1,v.lv-1);v.seed=NS();v.st=0}],['+ Dificultat',v=>{v.lv=Math.min(5,v.lv+1);v.seed=NS();v.st=0}],['− Complexitat',v=>{v.cx=Math.max(1,v.cx-1);v.seed=NS();v.st=0}],['+ Complexitat',v=>{v.cx=Math.min(5,v.cx+1);v.seed=NS();v.st=0}],['Exportar enunciat i solució (PDF)',v=>{savePDF(v)}]],
+ c:[STP,DIF,sg('tp','Sistema',[['A','Axonomètric'],['D','Dièdric']],'A'),DFB(5)],
+ btn:[['Nou exercici',v=>{v.seed=NS();v.st=0}],['Exportar enunciat i solució (PDF)',v=>{savePDF(v)}]],
  a(v,S){return A3(v.tp,gW(v),v,S,0)},
  b(v,S){const W=gW(v);return v.tp==='A'?B_A(W,{...v,vw:'iso'},S,0):B_D(W,v,S,0)},
- o(v){return[['Sistema',v.tp==='A'?'Axonomètric':'Dièdric'],['Dificultat · complexitat',v.lv+' · '+v.cx]].concat(SO(gW(v)))}}
+ o(v){return[['Sistema',v.tp==='A'?'Axonomètric':'Dièdric'],['Dificultat',dfT(v)]].concat(SO(gW(v)))}}
 ];
 

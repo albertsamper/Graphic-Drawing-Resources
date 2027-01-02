@@ -10,7 +10,7 @@ function enunPDF(v){const g=gS(v),W=gW(v),ax=g.tp==='A',f=n=>String(Math.round(n
   T(Wp-Mg,y-(lg?28:-6),'Representació lineal · ETSA',8,0,2,.45);
   T(Wp-Mg,Mg-20,'Eina creada per Albert Samper, Professor Titular d’Universitat · albert.samper@urv.cat · Universitat Rovira i Virgili',7.5,0,2,.5);
   T(Mg,y-12,'Exercici d’ombres',20,1);y-=32;
-  T(Mg,y,(ax?'Axonometria':'Dièdric')+' · dificultat '+v.lv+' ('+LVN[v.lv].toLowerCase()+') · complexitat '+v.cx+' · ref. '+v.seed,9.5,0,0,.35);y-=24;
+  T(Mg,y,(ax?'Axonometria':'Dièdric')+' · dificultat '+dfT(v)+' ('+LVN[v.lv].toLowerCase()+') · ref. '+v.seed,9.5,0,0,.35);y-=24;
   T(Mg,y,'Nom:',10);Ln([Mg+42,y-2],[Mg+300,y-2],.6,.5);T(Mg+320,y,'Data:',10);Ln([Mg+358,y-2],[Wp-Mg,y-2],.6,.5);y-=26;
   const conv=!ax&&g.az===225&&Math.abs(g.al-AL45)<1e-6,more=g.sol.length>1,D=[];
   if(ax){D.push('El volum està dibuixat en axonometria isomètrica. Els raigs de sol són paral·lels.');D.push('El pal de referència indica la direcció de la llum: el raig l passa pel seu extrem, i la seva projecció horitzontal l′, pel seu peu.')}
@@ -37,8 +37,8 @@ function enunPDF(v){const g=gS(v),W=gW(v),ax=g.tp==='A',f=n=>String(Math.round(n
   S.T.forEach(t=>{const q=P(t.p);T(q[0]+(t.o?t.o[0]*.7:0),q[1]-(t.o?t.o[1]*.7:0)-3,t.t,8,1,t.al==='right'?2:t.al==='center'?1:0)});
   if(!ax){const sb=[Mg,Mg+8];for(let i=0;i<5;i++){o+=(i%2?'1':'0')+' g 0 G .6 w [] 0 d '+f(sb[0]+i*s)+' '+f(sb[1])+' '+f(s)+' 4 re B\n'}
     T(sb[0],sb[1]+8,'0',8);T(sb[0]+5*s,sb[1]+8,'5 m',8,0,1);T(sb[0]+5*s+24,sb[1],'E 1:'+den,9,1)}
-  const SP=solPage(v,'Solució · exercici d’ombres',(ax?'Axonometria':'Dièdric')+' · dificultat '+v.lv+' ('+LVN[v.lv].toLowerCase()+') · complexitat '+v.cx+' · ref. '+v.seed,!ax,{dif:1});return pdfDoc([o,SP.o],{Im1:lg,Im2:SP.img})}
-async function savePDF(v){let u;try{u=enunPDF(v)}catch(e){toast('No s’ha pogut generar el PDF');return}const fn='ombres_'+(v.tp==='A'?'axonometric':'diedric')+'_d'+v.lv+'_c'+v.cx+'_'+v.seed+'.pdf';
+  const SP=solPage(v,'Solució · exercici d’ombres',(ax?'Axonometria':'Dièdric')+' · dificultat '+dfT(v)+' ('+LVN[v.lv].toLowerCase()+') · ref. '+v.seed,!ax,{dif:1});return pdfDoc([o,SP.o],{Im1:lg,Im2:SP.img})}
+async function savePDF(v){let u;try{u=enunPDF(v)}catch(e){toast('No s’ha pogut generar el PDF');return}const fn='ombres_'+(v.tp==='A'?'axonometric':'diedric')+'_'+dfT(v).replace(' ','_')+'_'+v.seed+'.pdf';
   if(DLS){try{await DLS.save({filename:fn,data:u});toast('Enunciat i solució desats en PDF')}catch(e){toast(e&&e.code==='declined'?'Descàrrega cancel·lada':e&&e.code==='rate_limited'?'Espera un moment i torna-ho a provar':'Aquesta vista no permet desar fitxers')}return}
   const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([u],{type:'application/pdf'}));a.download=fn;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},4000);toast('Enunciat i solució exportats en PDF')}
 

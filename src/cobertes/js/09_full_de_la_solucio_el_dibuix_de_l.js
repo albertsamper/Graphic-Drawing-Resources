@@ -40,7 +40,7 @@ function enunPDF(v){const G=gG(v),b=G.b,f=n=>String(Math.round(n*100)/100),W=595
   T(W-M,y-(lg?28:-6),'Representació lineal · ETSA',8,0,2,.45);
   T(W-M,M-20,'Eina creada per Albert Samper, Professor Titular d’Universitat · albert.samper@urv.cat · Universitat Rovira i Virgili',7.5,0,2,.5);
   T(M,y-12,'Exercici de cobertes',20,1);y-=32;
-  T(M,y,'Dificultat '+v.lv+' ('+LVN[v.lv].toLowerCase()+') · complexitat '+v.cx+' · ref. '+v.seed,9.5,0,0,.35);y-=24;
+  T(M,y,'Dificultat '+dfT(v)+' ('+LVN[v.lv].toLowerCase()+') · ref. '+v.seed,9.5,0,0,.35);y-=24;
   T(M,y,'Nom:',10);Ln([M+42,y-2],[M+300,y-2],.6,.5);T(M+320,y,'Data:',10);Ln([M+358,y-2],[W-M,y-2],.6,.5);y-=26;
   const sl=[...new Set(G.ev.filter(e=>e.tg).map(e=>e.tg).sort((a,c)=>a-c).map(slopeTxt))];
   const D=['Tots els ràfecs són horitzontals i són a cota 0.',
@@ -67,11 +67,11 @@ function enunPDF(v){const G=gG(v),b=G.b,f=n=>String(Math.round(n*100)/100),W=595
       RT(m[0]-Math.cos(ang)*w/2+nx*off,m[1]-Math.sin(ang)*w/2+ny*off,e.lb,z,e.tg?1:0,e.tg?0:.4,ang)})});
   const sb=[M,M+8];for(let i=0;i<5;i++){o+=(i%2?'1':'0')+' g 0 G .6 w [] 0 d '+f(sb[0]+i*s)+' '+f(sb[1])+' '+f(s)+' 4 re B\n'}
   T(sb[0],sb[1]+8,'0',8);T(sb[0]+5*s,sb[1]+8,'5 m',8,0,1);T(sb[0]+5*s+24,sb[1],'E 1:'+den,9,1);
-  const SP=solPage(v,'Solució · exercici de cobertes','Dificultat '+v.lv+' ('+LVN[v.lv].toLowerCase()+') · complexitat '+v.cx+' · ref. '+v.seed,1);return pdfDoc([o,SP.o],{Im1:lg,Im2:SP.img})}
+  const SP=solPage(v,'Solució · exercici de cobertes','Dificultat '+dfT(v)+' ('+LVN[v.lv].toLowerCase()+') · ref. '+v.seed,1);return pdfDoc([o,SP.o],{Im1:lg,Im2:SP.img})}
 function logoJPG(){const im=document.getElementById('urv');if(!im||!im.complete||!im.naturalWidth)return null;try{const w=im.naturalWidth,h=im.naturalHeight,a=document.createElement('canvas');a.width=w;a.height=h;const g=a.getContext('2d');g.drawImage(im,0,0);g.globalCompositeOperation='source-in';g.fillStyle='#262626';g.fillRect(0,0,w,h);
   const b=document.createElement('canvas');b.width=w;b.height=h;const q=b.getContext('2d');q.fillStyle='#fff';q.fillRect(0,0,w,h);q.drawImage(a,0,0);return{w,h,d:atob(b.toDataURL('image/jpeg',.9).split(',')[1])}}catch(e){return null}}
 function toast(m){let t=$('#toast');if(!t){t=document.createElement('div');t.id='toast';t.setAttribute('role','status');t.style.cssText='position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:10px;font:600 14px Inter,sans-serif;z-index:50;transition:opacity .3s';document.body.appendChild(t)}t.textContent=m;t.style.opacity=1;clearTimeout(t._h);t._h=setTimeout(()=>t.style.opacity=0,2800)}
-async function savePDF(v){let u;try{u=enunPDF(v)}catch(e){toast('No s’ha pogut generar el PDF');return}const fn='coberta_d'+v.lv+'_c'+v.cx+'_'+v.seed+'.pdf';
+async function savePDF(v){let u;try{u=enunPDF(v)}catch(e){toast('No s’ha pogut generar el PDF');return}const fn='coberta_'+dfT(v).replace(' ','_')+'_'+v.seed+'.pdf';
   if(DLS){try{await DLS.save({filename:fn,data:u});toast('Enunciat i solució desats en PDF')}catch(e){toast(e&&e.code==='declined'?'Descàrrega cancel·lada':e&&e.code==='rate_limited'?'Espera un moment i torna-ho a provar':'Aquesta vista no permet desar fitxers')}return}
   const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([u],{type:'application/pdf'}));a.download=fn;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},4000);toast('Enunciat i solució exportats en PDF')}
 

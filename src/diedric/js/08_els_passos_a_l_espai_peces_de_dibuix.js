@@ -5,6 +5,8 @@ const KK=(v,a)=>v.st>a?1:v.st===a?(v.k==null?1:v.k/100):0;
 function shp3(S,B,k,o={}){const H=k==='H',d=H?DH:DV,f=H?fH:fV,c=H?C.hz:C.vt,al=o.a==null?1:o.a;B.F.forEach(q=>{if(dot(q.n,d)>1e-6)pg(S,q.p.map(f),A(c,.13*al),null,1,1)});
   visE(B,k,d).forEach(([p,q,h])=>{if(!h||o.hid)ln(S,f(p),f(q),A(c,(h?.55:.95)*al),h?1:1.8,h?1:0,1)});if(o.pl)B.V.forEach(p=>gln(S,p,f(p),.6))}
 /* angle a l'espai entre les direccions u i w, amb centre c */
+/* marca d'angle recte a l'espai */
+function rt3(S,c,u,w,s=.3,col){u=nrm(u);w=nrm(w);const p=add(c,mul(u,s)),q=add(p,mul(w,s)),r=add(c,mul(w,s));ln(S,p,q,col||C.acc,1.5);ln(S,q,r,col||C.acc,1.5)}
 function ang3(S,c,u,w,r,col,lab){if(len(u)<1e-6||len(w)<1e-6)return;u=nrm(u);w=nrm(w);const a=Math.acos(Math.max(-1,Math.min(1,dot(u,w))));if(a<1e-3||a>Math.PI-1e-3)return;const k=nrm(cross(u,w)),R0=t=>add(c,rotAx(mul(u,t[0]),[0,0,0],k,a*t[1]));ln(S,c,R0([r+.5,0]),A(C.mute,.95),1.1,'dd');let q=R0([r,0]);for(let i=1;i<=14;i++){const p=R0([r,i/14]);ln(S,q,p,col,1.5);q=p}if(lab)tx(S,R0([r+.45,.5]),lab,col,[0,0],'center')}
 /* trasllat de distàncies a l'espai: el pla de referència i les mateixes mides (en verd) al pla M, on es mesuren, i al nou pla (F) */
 function hgt3(S,W,M,F,P,nm){const nv=W.par.n,fM=M.id==='1'?fH:fV,bs=P.map(p=>sub(p,mul(nv,dot(p,nv)-W.r0)));

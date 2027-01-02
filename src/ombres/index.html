@@ -5,12 +5,12 @@
 <!--i18n--><script>{{@text comu/idioma.js}}</script><!--/i18n-->
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Ombres · Eines gràfiques de la representació lineal</title>
-<meta name="claude:search" content="Aplicació visual per aprendre ombres en geometria descriptiva: ombra pròpia, separatriu i ombra projectada amb llum solar en axonometria, dièdric i perspectiva cònica, amb un model 3D i la construcció pas a pas. Casos de prismes ortogonals i inclinats, voladissos, porxos i cobertes. Inclou un generador d'exercicis aleatoris en axonometria i dièdric amb dificultat i complexitat ajustables, que exporta l'enunciat en PDF. Es pot instal·lar com a aplicació d'escriptori.">
+<meta name="claude:search" content="Aplicació visual per aprendre ombres en geometria descriptiva: ombra pròpia, separatriu i ombra projectada amb llum solar en axonometria, dièdric i perspectiva cònica, amb un model 3D i la construcció pas a pas. Casos de prismes ortogonals i inclinats, voladissos, porxos i cobertes. Inclou un generador d'exercicis aleatoris en axonometria i dièdric amb dificultat ajustable, que exporta l'enunciat en PDF. Es pot instal·lar com a aplicació d'escriptori.">
 <script type="application/json" id="claude-artifacts-manifest">{"permissions": []}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Jost:wght@500;600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
-<style>{{@text ombres/estils.css}}</style>
+<style>{{@text ombres/estils.css}}{{@text comu/dificultat.css}}</style>
 <!--gdicon--><link rel="icon" type="image/svg+xml" href="{{@svg comu/imatges/ombres.svg}}"><!--/gdicon--></head>
 <body>
 <header class="top">
@@ -39,6 +39,6 @@
 </main>
 <footer class="credit"><img src="{{@b64 comu/imatges/urv.svg}}" alt="Universitat Rovira i Virgili" id="urv" width="640" height="176"><p><strong>Ombres</strong> · Eines gràfiques de la representació lineal · <span class="nw">Escola Tècnica Superior d’Arquitectura, Universitat Rovira i Virgili.</span><br>Aplicació creada per <strong>Albert Samper</strong>, Professor Titular d’Universitat · <a href="mailto:albert.samper@urv.cat" style="color:inherit;text-decoration:underline;text-underline-offset:2px">albert.samper@urv.cat</a></p></footer>
 <div id="cv"></div>
-<script>{{@text ombres/js/00_base.js}}{{@text ombres/js/01_escena_i_pintura_poligons_amb_ombres.js}}{{@text ombres/js/02_perspectiva_conica_per_a_la_llico_de.js}}{{@text ombres/js/03_ombres_el_sol_els_solids_convexos_i.js}}{{@text ombres/js/04_dibuix_de_les_ombres_en_qualsevol.js}}{{@text ombres/js/05_exportacio_de_l_enunciat_en_pdf_a4.js}}{{@text ombres/js/06_full_de_la_solucio_el_dibuix_de_l.js}}{{@text ombres/js/07_volums_arquitectonics_conjunts_de.js}}{{@text ombres/js/08_textos_dels_passos.js}}{{@text ombres/js/09_generador_d_exercicis.js}}{{@text ombres/js/10_exportacio_de_l_enunciat_en_pdf_a4.js}}{{@text ombres/js/11_llicons.js}}{{@text ombres/js/12_app_shell.js}}{{@text ombres/js/13_app_d_escriptori_icona_propia_i_boto.js}}</script>
+<script>{{@text ombres/js/00_base.js}}{{@text comu/dificultat.js}}{{@text ombres/js/01_escena_i_pintura_poligons_amb_ombres.js}}{{@text ombres/js/02_perspectiva_conica_per_a_la_llico_de.js}}{{@text ombres/js/03_ombres_el_sol_els_solids_convexos_i.js}}{{@text ombres/js/04_dibuix_de_les_ombres_en_qualsevol.js}}{{@text ombres/js/05_exportacio_de_l_enunciat_en_pdf_a4.js}}{{@text ombres/js/06_full_de_la_solucio_el_dibuix_de_l.js}}{{@text ombres/js/07_volums_arquitectonics_conjunts_de.js}}{{@text ombres/js/08_textos_dels_passos.js}}{{@text ombres/js/09_generador_d_exercicis.js}}{{@text ombres/js/10_exportacio_de_l_enunciat_en_pdf_a4.js}}{{@text ombres/js/11_llicons.js}}{{@text ombres/js/12_app_shell.js}}{{@text ombres/js/13_app_d_escriptori_icona_propia_i_boto.js}}</script>
 <!--gdhome--><script>{const a=document.getElementById("home");if(a&&/(^|\/)(Diedric|Perspectiva|Ombres|Cobertes|Axonometria)\.html$/i.test(location.pathname)){a.hidden=false;a.href="index.html"+(window.GDLANG?"?lang="+window.GDLANG:"")}}</script><!--/gdhome--><!--gdmob--><script>{{@text comu/mobil.js}}</script><!--/gdmob--></body>
 </html>

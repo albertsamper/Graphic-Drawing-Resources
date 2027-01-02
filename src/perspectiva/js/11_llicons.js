@@ -181,13 +181,13 @@ const LS=[
  o(v){const c={vx:0,d:v.d,h:v.h},tz=c.d*Math.tan(v.al*R)/Math.cos(v.th*R);return[['F₃ sobre la LH','+'+fmt(tz,2)+' m'],['F₄ sota la LH','−'+fmt(tz,2)+' m'],['Carener','fuga a F₁'],['Pendent α',v.al+'°']]}},
 
 {id:'generador',bk:2,t:'Exercici aleatori',ex:1,l1:'Model a l’espai',l2:'Projecció horitzontal i perspectiva',cam:[-.5,.32],
- cap:'Exercicis volumètrics nous cada vegada. La dificultat canvia el volum: 1 un prisma, 2 composicions de prismes en L, T o U, 3 amb osques i graons, 4 amb una coberta a dues aigües, 5 edificis de diversos cossos, amb patis, porxos, ponts i cobertes inclinades, que creixen amb la complexitat. La complexitat hi afegeix peces. Tria perspectiva frontal o angulada i intenta dibuixar-la en paper abans de mirar la solució.',
+ cap:'Exercicis volumètrics nous cada vegada. En moure la barra de dificultat, el volum passa d’un prisma a composicions en L, T o U, osques i graons, cobertes a dues aigües i, al final, edificis de diversos cossos amb patis, porxos i ponts. Tria perspectiva frontal o angulada i intenta dibuixar-la en paper abans de mirar la solució.',
  steps:v=>gSteps(gV(v)),leg:LEGS,
- c:[ST6,sg('tp','Tipus',[['F','Frontal'],['A','Angulada']],'A'),sg('lv','Dificultat',[[1,'1'],[2,'2'],[3,'3'],[4,'4'],[5,'5']],2),sg('cx','Complexitat',[[1,'1'],[2,'2'],[3,'3'],[4,'4'],[5,'5']],2),ck('im','Imatge sobre el quadre',1)],
- btn:[['Nou exercici',v=>{v.seed=NS();v.st=0}],['− Dificultat',v=>{v.lv=Math.max(1,v.lv-1);v.seed=NS();v.st=0}],['+ Dificultat',v=>{v.lv=Math.min(5,v.lv+1);v.seed=NS();v.st=0}],['− Complexitat',v=>{v.cx=Math.max(1,v.cx-1);v.seed=NS();v.st=0}],['+ Complexitat',v=>{v.cx=Math.min(5,v.cx+1);v.seed=NS();v.st=0}],['Exportar enunciat i solució (PDF)',v=>{savePDF(v)}]],
+ c:[ST6,sg('tp','Tipus',[['F','Frontal'],['A','Angulada']],'A'),DFB(5),ck('im','Imatge sobre el quadre',1)],
+ btn:[['Nou exercici',v=>{v.seed=NS();v.st=0}],['Exportar enunciat i solució (PDF)',v=>{savePDF(v)}]],
  a(v,S){const g=gV(v),c=g.c,fr=g.tp==='F';env3(S,g.M,v.st+1);scene3(S,g.M,c,{noQ:v.st<1,img:v.st>=5&&v.im,rays:v.st>=3,qx:v.st>=2?(fr?[c.vx-c.d,c.vx+c.d]:[VP(c,g.M.u1)[0],VP(c,g.M.u2)[0]]):[]});if(v.st===4)envQ(S,g.M,c,fr?[[c.vx,c.h]]:[VP(c,g.M.u1),VP(c,g.M.u2)]);if(v.st>=2)(fr?[[0,1,0],[-1,1,0],[1,1,0]]:[g.M.u1,g.M.u2]).forEach((u,k)=>{const F=VP(c,u),q=[F[0],0,F[1]];ln(S,V3(c),q,A(C.vt,.85),1.4);pt(S,q,C.vt,(fr?['P','D₁','D₂']:['F₁','F₂'])[k],3.8)});return fin3(S)},
  b(v,S){const g=gV(v);return sheet(S,g.M,g.c,{st:v.st,fr:g.tp==='F',gen:1})},
- o(v){const g=gV(v);return[['Tipus',g.tp==='F'?'Frontal':'Angulada'],['Dificultat · complexitat',v.lv+' · '+v.cx],['Alçada h',fl(g.c.h)+' m'],['Distància d',v.st>=1?fl(g.c.d)+' m':'surt del pas 1'],g.tp==='A'?['Angle amb el quadre',Math.round(g.th/R)+'°']:['Façana','paral·lela al quadre']]}}
+ o(v){const g=gV(v);return[['Tipus',g.tp==='F'?'Frontal':'Angulada'],['Dificultat',dfT(v)],['Alçada h',fl(g.c.h)+' m'],['Distància d',v.st>=1?fl(g.c.d)+' m':'surt del pas 1'],g.tp==='A'?['Angle amb el quadre',Math.round(g.th/R)+'°']:['Façana','paral·lela al quadre']]}}
 ];
 function fugF(v,c){const ph=v.ph*R,be=v.be*R,u=[Math.cos(ph)*Math.cos(be),Math.sin(ph)*Math.cos(be),Math.sin(be)],q=[-Math.sin(ph),Math.cos(ph),0],z0=be<0?7:0,Lg=be<0?Math.min(24,7/Math.sin(-be)):24,L=[];
   for(let k=-2;k<=2;k++){const s=add([0,4,z0],mul(q,k*2.2));L.push([s,add(s,mul(u,Lg))])}

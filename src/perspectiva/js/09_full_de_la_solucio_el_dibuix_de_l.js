@@ -40,7 +40,7 @@ function enunPDF(v){const g=gV(v),M=g.M,c=g.c,fr=g.tp==='F',E=g.ed?(g.eo||EDS[g.
   T(W-Mg,y-(lg?28:-6),'Representació lineal · ETSA',8,0,2,.45);
   T(W-Mg,Mg-20,'Eina creada per Albert Samper, Professor Titular d’Universitat · albert.samper@urv.cat · Universitat Rovira i Virgili',7.5,0,2,.5);
   T(Mg,y-12,'Exercici de perspectiva cònica',20,1);y-=32;
-  T(Mg,y,'Perspectiva '+(fr?'frontal':'angulada')+' · dificultat '+v.lv+' ('+LVN[v.lv].toLowerCase()+') · complexitat '+v.cx+' · ref. '+v.seed,9.5,0,0,.35);y-=24;
+  T(Mg,y,'Perspectiva '+(fr?'frontal':'angulada')+' · dificultat '+dfT(v)+' ('+LVN[v.lv].toLowerCase()+') · ref. '+v.seed,9.5,0,0,.35);y-=24;
   T(Mg,y,'Nom:',10);Ln([Mg+42,y-2],[Mg+300,y-2],.6,.5);T(Mg+320,y,'Data:',10);Ln([Mg+358,y-2],[W-Mg,y-2],.6,.5);y-=26;
   const D=['La projecció horitzontal del volum és a escala. Les xifres indiquen la cota superior de cada part, en metres (+3 vol dir 3 m sobre el terra).',
     'V és el punt de vista en projecció horitzontal i la fletxa indica la direcció de la mirada, que és perpendicular al quadre. A sota hi ha la LT i la LH de la perspectiva.',
@@ -61,11 +61,11 @@ function enunPDF(v){const g=gV(v),M=g.M,c=g.c,fr=g.tp==='F',E=g.ed?(g.eo||EDS[g.
   T(P([L.x0,0])[0],P([L.x0,c.h/2])[1]-3,'h = '+fl(c.h)+' m',7.5,0,0,.4);
   const sb=[Mg,Mg+8];for(let i=0;i<5;i++){o+=(i%2?'1':'0')+' g 0 G .6 w [] 0 d '+f(sb[0]+i*s)+' '+f(sb[1])+' '+f(s)+' 4 re B\n'}
   T(sb[0],sb[1]+8,'0',8);T(sb[0]+5*s,sb[1]+8,'5 m',8,0,1);T(sb[0]+5*s+24,sb[1],'E 1:'+den,9,1);
-  const SP=solPage(v,'Solució · perspectiva cònica','Perspectiva '+(fr?'frontal':'angulada')+' · dificultat '+v.lv+' ('+LVN[v.lv].toLowerCase()+') · complexitat '+v.cx+' · ref. '+v.seed,1);const p1=o,PG=[p1,SP.o],XI={Im1:lg,Im2:SP.img};
+  const SP=solPage(v,'Solució · perspectiva cònica','Perspectiva '+(fr?'frontal':'angulada')+' · dificultat '+dfT(v)+' ('+LVN[v.lv].toLowerCase()+') · ref. '+v.seed,1);const p1=o,PG=[p1,SP.o],XI={Im1:lg,Im2:SP.img};
   /* dificultat 5: tercera pàgina amb la perspectiva ampliada */
   if(g.eo){o='';y=H-Mg;if(lg){const lw=112,lh=lw*lg.h/lg.w;o+='q '+f(lw)+' 0 0 '+f(lh)+' '+f(W-Mg-lw)+' '+f(y-14)+' cm /Im1 Do Q\n'}
     T(W-Mg,y-(lg?28:-6),'Representació lineal · ETSA',8,0,2,.45);T(W-Mg,Mg-20,'Eina creada per Albert Samper, Professor Titular d’Universitat · albert.samper@urv.cat · Universitat Rovira i Virgili',7.5,0,2,.5);
-    T(Mg,y-12,'Solució · perspectiva ampliada',20,1);y-=32;T(Mg,y,'Perspectiva '+(fr?'frontal':'angulada')+' · dificultat '+v.lv+' ('+LVN[v.lv].toLowerCase()+') · complexitat '+v.cx+' · ref. '+v.seed,9.5,0,0,.35);y-=26;
+    T(Mg,y-12,'Solució · perspectiva ampliada',20,1);y-=32;T(Mg,y,'Perspectiva '+(fr?'frontal':'angulada')+' · dificultat '+dfT(v)+' ('+LVN[v.lv].toLowerCase()+') · ref. '+v.seed,9.5,0,0,.35);y-=26;
     wrap(trd('La mateixa perspectiva, més gran, per comprovar-ne els detalls. En taronja, el prisma envolupant i les alçades en veritable magnitud sobre l’aresta A.'),10,CW).forEach(l=>{T(Mg,y,l,10);y-=13.5});y-=8;
     const im=solIMG(v,CW,y-(Mg+40),1,(w,S)=>bigP(S,M,c,fr));o+='q '+f(im.W)+' 0 0 '+f(im.H)+' '+f(Mg+(CW-im.W)/2)+' '+f(y-im.H)+' cm /Im3 Do Q\n';if(im.den)T(Mg,Mg+8,'Escala sobre el quadre: 1:'+im.den,9,1);PG.push(o);XI.Im3=im}
   return pdfDoc(PG,XI)}
@@ -79,7 +79,7 @@ function bigP(S,M,c,fr){const K=envK(M),E=K.L,A0=E(0,0),cn=[E(0,0),E(K.W,0),E(K.
 function logoJPG(){const im=document.getElementById('urv');if(!im||!im.complete||!im.naturalWidth)return null;try{const w=im.naturalWidth,h=im.naturalHeight,a=document.createElement('canvas');a.width=w;a.height=h;const g=a.getContext('2d');g.drawImage(im,0,0);g.globalCompositeOperation='source-in';g.fillStyle='#262626';g.fillRect(0,0,w,h);
   const b=document.createElement('canvas');b.width=w;b.height=h;const q=b.getContext('2d');q.fillStyle='#fff';q.fillRect(0,0,w,h);q.drawImage(a,0,0);return{w,h,d:atob(b.toDataURL('image/jpeg',.9).split(',')[1])}}catch(e){return null}}
 function toast(m){let t=$('#toast');if(!t){t=document.createElement('div');t.id='toast';t.setAttribute('role','status');t.style.cssText='position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:10px;font:600 14px Inter,sans-serif;z-index:50;transition:opacity .3s';document.body.appendChild(t)}t.textContent=m;t.style.opacity=1;clearTimeout(t._h);t._h=setTimeout(()=>t.style.opacity=0,2800)}
-async function savePDF(v){let u;try{u=enunPDF(v)}catch(e){toast('No s’ha pogut generar el PDF');return}const fn='perspectiva_'+(v.tp==='F'?'frontal':'angulada')+'_d'+v.lv+'_c'+v.cx+'_'+v.seed+'.pdf';
+async function savePDF(v){let u;try{u=enunPDF(v)}catch(e){toast('No s’ha pogut generar el PDF');return}const fn='perspectiva_'+(v.tp==='F'?'frontal':'angulada')+'_'+dfT(v).replace(' ','_')+'_'+v.seed+'.pdf';
   if(DLS){try{await DLS.save({filename:fn,data:u});toast('Enunciat i solució desats en PDF')}catch(e){toast(e&&e.code==='declined'?'Descàrrega cancel·lada':e&&e.code==='rate_limited'?'Espera un moment i torna-ho a provar':'Aquesta vista no permet desar fitxers')}return}
   const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([u],{type:'application/pdf'}));a.download=fn;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},4000);toast('Enunciat i solució exportats en PDF')}
 

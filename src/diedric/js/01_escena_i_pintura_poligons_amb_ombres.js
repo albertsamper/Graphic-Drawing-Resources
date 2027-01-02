@@ -4,8 +4,8 @@ const pg=(S,p,f,s,w=1,u)=>{const o={p,f,s,w};(u===1?S.U:u===2?S.O:S.P).push(o);r
 const ln=(S,a,b,c,w=1.5,d,u)=>S.L.push({a,b,c,w,d,u});
 const PN=s=>s==null?s:String(s).replace(/[₁₂₃₄₅]/g,c=>['','′','″','‴','″″']['₁₂₃₄₅'.indexOf(c)]);
 const pt=(S,p,c,t,r=4.5)=>S.D.push({p,c,t:PN(t),r});
-const tx=(S,p,t,c,o,al)=>S.T.push({p,t:PN(t),c,o,al});
-function label(ctx,x,y,t,c,al){ctx.font='600 13px Inter,system-ui,sans-serif';ctx.textAlign=al||'left';ctx.textBaseline='middle';ctx.lineJoin='round';ctx.lineWidth=4;ctx.strokeStyle=C.panel;ctx.strokeText(t,x,y);ctx.fillStyle=c;ctx.fillText(t,x,y)}
+const tx=(S,p,t,c,o,al,z)=>S.T.push({p,t:PN(t),c,o,al,z});
+function label(ctx,x,y,t,c,al,z){ctx.font='600 '+(z||13)+'px Inter,system-ui,sans-serif';ctx.textAlign=al||'left';ctx.textBaseline='middle';ctx.lineJoin='round';ctx.lineWidth=4;ctx.strokeStyle=C.panel;ctx.strokeText(t,x,y);ctx.fillStyle=c;ctx.fillText(t,x,y)}
 function paint(ctx,S,map,sort){
   ctx.lineJoin='round';ctx.lineCap='round';
   const path=q=>{ctx.beginPath();q.forEach((v,i)=>i?ctx.lineTo(v[0],v[1]):ctx.moveTo(v[0],v[1]));ctx.closePath()};
@@ -23,7 +23,7 @@ function paint(ctx,S,map,sort){
   S.O.forEach(o=>{o.q=o.p.map(map);dp(o)});
   S.L.filter(o=>!o.u).forEach(dl);
   S.D.forEach(o=>{const v=map(o.p);ctx.beginPath();ctx.arc(v[0],v[1],o.r,0,TAU);ctx.fillStyle=o.c;ctx.fill();ctx.lineWidth=2;ctx.strokeStyle=C.panel;ctx.stroke();if(o.t)label(ctx,v[0]+8,v[1]-10,o.t,o.c)});
-  S.T.forEach(o=>{const v=map(o.p);label(ctx,v[0]+(o.o?o.o[0]:0),v[1]+(o.o?o.o[1]:0),o.t,o.c||C.ink,o.al)});
+  S.T.forEach(o=>{const v=map(o.p);label(ctx,v[0]+(o.o?o.o[0]:0),v[1]+(o.o?o.o[1]:0),o.t,o.c||C.ink,o.al,o.z)});
 }
 function prep(cv){const r=cv.getBoundingClientRect(),d=Math.min(devicePixelRatio||1,2),W=Math.max(1,r.width),H=Math.max(1,r.height),w=Math.round(W*d),h=Math.round(H*d);if(cv.width!==w||cv.height!==h){cv.width=w;cv.height=h}const ctx=cv.getContext('2d');ctx.setTransform(d,0,0,d,0,0);ctx.clearRect(0,0,W,H);return{ctx,W,H}}
 const cam={yaw:-.6,pitch:.35,z:1};

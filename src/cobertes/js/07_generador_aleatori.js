@@ -33,6 +33,6 @@ function genTry(r,lv,cx,pd,pv){const ri=(a,b)=>a+Math.floor(r()*(b-a+1)),cells=n
   if(pv){const P=L[0],n=P.length,cand=[...Array(n).keys()].filter(i=>d2(P[i],P[(i+1)%n])>=4);if(!cand.length)return null;const i0=pick(r,cand);W[0][i0]=0;if(r()<.55)W[0][r()<.5?(i0+1)%n:(i0+n-1)%n]=0}
   if(pd){const nz=[];W.forEach((P,i)=>P.forEach((x,j)=>{if(x)nz.push([i,j])}));if(nz.length<2)return null;const t0=W[nz[0][0]][nz[0][1]];if(nz.every(([i,j])=>Math.abs(W[i][j]-t0)<1e-9)){const[i,j]=pick(r,nz.slice(1));W[i][j]=Math.tan(AN.find(a=>Math.abs(Math.tan(a*R)-t0)>1e-9)*R)}}
   const G=roofG(L,W);if(!G.ok||G.hm<.4)return null;return G}
-const genG=(seed,lv,cx,pd=0,pv=0)=>memo('g'+seed+'|'+lv+'|'+cx+'|'+pd+'|'+pv,()=>{const r=rng(seed);let G=null;for(let k=0;k<80&&!G;k++)G=genTry(r,lv,cx,pd,pv);if(!G)G=shG('L',1);G.nm='Nivell '+lv+' · '+LVN[lv]+(pd?' · pendents diferents':'')+(pv?' · amb pla vertical':'');return G});
+const genG=(seed,lv,cx,pd=0,pv=0)=>memo('g'+seed+'|'+lv+'|'+cx+'|'+pd+'|'+pv,()=>{const r=rng(seed);let G=null;for(let k=0;k<80&&!G;k++)G=genTry(r,lv,cx,pd,pv);if(!G)G=shG('L',1);G.nm=LVN[lv]+(pd?' · pendents diferents':'')+(pv?' · amb pla vertical':'');return G});
 const gG=v=>genG(v.seed,v.lv,v.cx,v.pd,v.pv);
 

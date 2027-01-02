@@ -9,7 +9,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Jost:wght@500;600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <link rel="icon" type="image/svg+xml" href="{{@svg comu/imatges/suite.svg}}">
-<style>{{@text portada/estils.css}}</style>
+<style>{{@text portada/estils.css}}{{@text comu/dificultat.css}}</style>
 </head>
 <body>
 <header class="top">
@@ -79,8 +79,7 @@
         <div class="xd" id="xd" role="group"></div>
         <div class="xf" id="xf"></div>
         <div class="xf" style="margin-top:14px">
-          <div><span class="xl" id="xlvl" data-t="xm_lv">Dificultat</span><div class="xn" id="xlv" role="group" aria-labelledby="xlvl"></div></div>
-          <div><span class="xl" id="xcxl" data-t="xm_cx">Complexitat</span><div class="xn" id="xcx" role="group" aria-labelledby="xcxl"></div></div>
+          <div class="w2"><label class="xl" for="xdf" data-t="xm_lv">Dificultat</label><input class="dfx" id="xdf" type="range" min="0" max="100" step="1" value="25"><div class="dfe" aria-hidden="true"><span data-t="xm_d0">Fàcil</span><span data-t="xm_d1">Difícil</span></div></div>
         </div>
         <p class="xh" id="xhint"></p>
         <div class="xa">

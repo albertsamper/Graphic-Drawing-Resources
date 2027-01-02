@@ -99,13 +99,13 @@ const LS=[
 
 {id:'generador',bk:2,t:'Exercici aleatori',ex:1,three:1,cam:[-.6,.8],l1:'Model',l2:'Projeccions horitzontal i vertical',
  cen:v=>{const G=gG(v);return cen3(G,v.st>=2?(G.hm+(v.mu?3:0))/2:0)},r:v=>rad3(gG(v)),
- cap:'Exercicis nous cada vegada. La dificultat canvia la forma de la planta: 1 ortogonal senzilla, 2 amb ales en T, U o Z, 3 amb angles oblics, 4 amb patis. La complexitat hi afegeix ales, osques i vèrtexs. També pots triar si tots els vessants tenen el mateix pendent o pendents diferents, i si hi ha algun pla vertical (mitgera o capcer). Intenta resoldre’l en paper abans de mirar la solució.',
+ cap:'Exercicis nous cada vegada. En moure la barra de dificultat, la planta passa d’ortogonal senzilla a tenir ales en T, U o Z, angles oblics i, al final, patis. També hi ha cada vegada més ales, osques i vèrtexs. També pots triar si tots els vessants tenen el mateix pendent o pendents diferents, i si hi ha algun pla vertical (mitgera o capcer). Intenta resoldre’l en paper abans de mirar la solució.',
  steps:v=>{const G=gG(v);return exSteps(G,v)},
  leg:LEG,
- c:[STR,sg('lv','Dificultat',[[1,'1'],[2,'2'],[3,'3'],[4,'4']],2),sg('cx','Complexitat',[[1,'1'],[2,'2'],[3,'3'],[4,'4'],[5,'5']],2),sg('pd','Pendents',[[0,'Iguals'],[1,'Diferents']],0),sg('pv','Pla vertical',[[0,'No'],[1,'Sí']],0),ck('mu','Murs de la casa (3 m)',1),ck('ct','Horitzontals',1)],
- btn:[['Nou exercici',v=>{v.seed=NS();v.st=0}],BTP,['− Dificultat',v=>{v.lv=Math.max(1,v.lv-1);v.seed=NS();v.st=0}],['+ Dificultat',v=>{v.lv=Math.min(4,v.lv+1);v.seed=NS();v.st=0}],['− Complexitat',v=>{v.cx=Math.max(1,v.cx-1);v.seed=NS();v.st=0}],['+ Complexitat',v=>{v.cx=Math.min(5,v.cx+1);v.seed=NS();v.st=0}],['Exportar enunciat i solució (PDF)',v=>{savePDF(v)}]],
+ c:[STR,DFB(4),sg('pd','Pendents',[[0,'Iguals'],[1,'Diferents']],0),sg('pv','Pla vertical',[[0,'No'],[1,'Sí']],0),ck('mu','Murs de la casa (3 m)',1),ck('ct','Horitzontals',1)],
+ btn:[['Nou exercici',v=>{v.seed=NS();v.st=0}],BTP,['Exportar enunciat i solució (PDF)',v=>{savePDF(v)}]],
  a(v,S){const G=gG(v);roof3(S,G,{st:v.st,k:selK(v,G),hw:v.mu&&v.st>=2?3:0,hc:v.st===2?G.hm*.5:null,ct:v.ct})},
  b(v,S){const G=gG(v);return plan2(S,G,{st:v.st,k:selK(v,G),hc:v.st===2?G.hm*.5:null,ct:v.ct,alz:1,lab:1})},
- o(v){const G=gG(v);return[['Dificultat · complexitat',v.lv+' · '+v.cx],['Vessants',String(G.ev.filter(e=>e.tg).length)],['Pendent',G.uni?slopeTxt(G.tg0):'diferent a cada vessant'],['Interval (e = '+fl(G.eq)+' m)',G.uni?fmt(G.eq/G.tg0)+' m':'un per vessant'],['Cota màxima',v.st>=3?fmt(G.hm)+' m':'?'],...altO(v,G)]}}
+ o(v){const G=gG(v);return[['Dificultat',dfT(v)],['Vessants',String(G.ev.filter(e=>e.tg).length)],['Pendent',G.uni?slopeTxt(G.tg0):'diferent a cada vessant'],['Interval (e = '+fl(G.eq)+' m)',G.uni?fmt(G.eq/G.tg0)+' m':'un per vessant'],['Cota màxima',v.st>=3?fmt(G.hm)+' m':'?'],...altO(v,G)]}}
 ];
 
